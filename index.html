@@ -3,118 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mes nuits</title>
+<title>Journal santé</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mes nuits">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Journal santé">
 <meta name="theme-color" content="#E9EAEC">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sobre, peu de mots — le graphique parle
-   IDEA: le carnet d'un enquêteur : chaque nuit est un indice, rouge quand elle a été mauvaise
-   PICTURE: grand graphique en miroir (pas, journée au-dessus, nuit dessous), lisible en paysage
-   COLOUR and TYPE: charte « Tableau bord Lean » — encre sur gris pâle, cartes blanches, rouge = mauvaise nuit ou dépassement; Manrope
-   LAYOUT: question en titre et réponse en sommaire, carte vedette, classement des facteurs, réglages repliés, saisie en panneau */
+/* Charte « Tableau bord Lean » : encre sur gris pâle, cartes blanches, un seul accent rouge = problème ou dépassement.
+   Trois visuels alignés jour par jour : ce que j'ai consommé, ma santé, ce qui atténue ou aggrave.
+   Puis l'analyse : habitudes et aliments qui accompagnent les symptômes, et un explorateur d'aliment. */
 :root{color-scheme:light dark;
 --bg:light-dark(#E9EAEC,#121315);--card:light-dark(#fff,#1C1D20);--ink:light-dark(#141414,#F1F1F2);--ink2:light-dark(#3A3D42,#C9CBD0);
 --mut:light-dark(#6B6F76,#9EA2A9);--line:light-dark(#D5D7DB,#36383D);--soft:light-dark(#EEEFF1,#27292D);--chip:light-dark(#F0F1F3,#27292D);
---open:light-dark(#B4B7BD,#5C5F65);--closed:light-dark(#C9CBD0,#4A4D52);--seg:light-dark(#DEDFE2,#2A2C30);--red:#D93F2B;--redt:light-dark(#B3321F,#FF8F7D);--redbg:light-dark(#FBEDEA,#3B201C);
+--open:light-dark(#B4B7BD,#5C5F65);--closed:light-dark(#C9CBD0,#4A4D52);--seg:light-dark(#DEDFE2,#2A2C30);
+--red:#D93F2B;--redt:light-dark(#B3321F,#FF8F7D);--redbg:light-dark(#FBEDEA,#3B201C);
 --sh:0 1px 2px rgba(0,0,0,.04),0 16px 40px -20px rgba(0,0,0,.18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
 button,input{font:inherit;color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:24px 24px 40px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 24px 40px}
 .lab{font-size:12px;font-weight:600;letter-spacing:.045em;text-transform:uppercase;color:var(--mut)}
-.card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:22px;margin-bottom:16px}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:20px 22px;margin-bottom:16px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:6px}
+.ch h2{font-size:16px;font-weight:600;margin:0}.ch .r{font-size:13px;color:var(--mut)}
 .btn{text-decoration:none;height:44px;border-radius:22px;padding:0 18px;border:0;background:var(--ink);color:var(--card);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn.sm{height:36px;border-radius:18px;padding:0 14px}
-.seg{display:inline-flex;background:var(--seg);border-radius:14px;padding:4px}
-.seg button{border:0;background:none;border-radius:10px;height:36px;padding:0 12px;font-weight:500;cursor:pointer;color:var(--ink2);white-space:nowrap}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn.sm{height:36px;border-radius:18px;padding:0 14px}.btn:disabled{opacity:.4;cursor:default}
+.seg{display:inline-flex;background:var(--seg);border-radius:14px;padding:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:10px;min-height:36px;padding:0 12px;font-weight:500;cursor:pointer;color:var(--ink2);white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--card);font-weight:600;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--chip);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.tag i{width:7px;height:7px;border-radius:50%;background:var(--ink)}.tag.bad{background:var(--redbg);color:var(--redt)}.tag.bad i{background:var(--red)}
-.tag.warn{background:var(--card);border:1px solid var(--line)}.tag.warn i{background:#8A8E95}
 .hint{font-size:13px;color:var(--mut);margin:6px 0 0}.over{color:var(--redt)}
 .m0{fill:var(--ink)}.m1{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.m2{fill:url(#hat);stroke:var(--ink);stroke-width:1.5}
 .r0{fill:var(--red)}.r1{fill:var(--card);stroke:var(--red);stroke-width:1.5}.r2{fill:url(#hatr);stroke:var(--red);stroke-width:1.5}
-.na{fill:none;stroke:var(--open);stroke-width:1.2}.zero{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
-.gl{stroke:var(--soft);stroke-width:1}.cap{stroke:var(--red);stroke-width:1;stroke-dasharray:3 3}
-.ax{fill:var(--mut);font-size:11px;font-weight:600}.axr{fill:var(--redt);font-size:11px;font-weight:600}
+.no{fill:var(--mut)}.gl{stroke:var(--soft);stroke-width:1}.ax{fill:var(--mut);font-size:11px;font-weight:600}.axl{fill:var(--ink2);font-size:12px;font-weight:600}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){.wrap{padding:12px 12px 32px}.card{padding:18px;border-radius:20px}}
+@media(max-width:600px){.wrap{padding:12px 12px 32px}.card{padding:16px;border-radius:20px}}
 </style>
 </head>
 <body>
 <div class="wrap">
+
 <style>
-.top{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;margin:2px 0 12px}
+.top{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;margin:2px 0 12px}
 .top h1{font-size:clamp(22px,4vw,28px);font-weight:600;letter-spacing:-.02em;margin:0}
-.top p{margin:0;font-size:15px;font-weight:500;color:var(--ink2);flex:1 1 100%;text-wrap:pretty}.top p b{color:var(--ink)}
+.top p{margin:0;font-size:15px;font-weight:500;color:var(--ink2);flex:1 1 100%;max-width:72ch;text-wrap:pretty}.top p b{color:var(--ink)}
 .sync{font-size:12.5px;font-weight:500;color:var(--mut);margin-left:auto;background:none;border:0;padding:0 6px;min-height:44px;cursor:pointer}.sync.bad{color:var(--redt)}
-.btn:disabled{opacity:.4;cursor:default}body[data-st=err] .card,body[data-st=load] .card{opacity:.4;pointer-events:none}
-.note{font-size:12.5px;color:var(--mut);margin:-6px 0 10px;display:none}
-.chart{padding:16px 18px 10px}
-.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}
-.kpi{display:flex;align-items:baseline;gap:8px;margin-right:auto}.kpi b{font-size:34px;font-weight:500;letter-spacing:-.04em;line-height:1}.kpi span{color:var(--mut);font-size:13px;font-weight:500}
-.thr{display:flex;align-items:center;gap:8px}
-.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);font-weight:600;margin-bottom:4px}.leg span{display:inline-flex;align-items:center;gap:5px}
-.fig{position:relative;height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.tip{position:absolute;pointer-events:none;background:var(--card);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.16);padding:9px 11px;font-size:13px;display:none;min-width:160px;z-index:2}
-.tip .d{font-size:12px;color:var(--mut);margin-bottom:3px}
-.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.ch h2{font-size:16px;font-weight:600;margin:0}
-.ir{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 18px;align-items:center;padding:10px 0;border-top:1px solid var(--soft)}
-.ir.hd{border:0;padding:12px 0 0}.ir .nm{font-weight:600}.ir .nm small{display:block;font-weight:500;color:var(--mut);font-size:12px}
-.pv{display:flex;align-items:center;gap:8px;white-space:nowrap}.pv b{font-size:15px;font-weight:600;min-width:3.6ch;text-align:right}
-.d10{display:flex;gap:2px}.d10 i{width:7px;height:7px;border-radius:50%;background:var(--closed)}.d10 i.b{background:var(--red)}
-.foot{font-size:12px;color:var(--mut);margin:8px 0 0}
-@media(max-width:480px){.d10{display:none}.ir{gap:2px 14px}}
-@media (orientation:landscape) and (max-height:540px){.top p,.note{display:none!important}.top{margin:0 0 6px}.top h1{font-size:18px}.wrap{padding:6px 12px 24px}.chart{padding:8px 12px 6px;border-radius:18px}.kpi b{font-size:22px}.bar{margin-bottom:2px}}
+.note{font-size:13px;color:var(--redt);margin:-4px 0 10px;display:none}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.fig{position:relative}.fig>svg{display:block;width:100%;touch-action:pan-y}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);font-weight:600;margin:2px 0 8px}.leg span{display:inline-flex;align-items:center;gap:5px}.leg b{color:var(--ink2);font-weight:700}
+.tip{position:absolute;pointer-events:none;background:var(--card);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:9px 11px;font-size:13px;display:none;width:max-content;max-width:min(300px,92%);z-index:3}
+.tip .d{font-size:12px;color:var(--mut);margin:4px 0 1px}.tip .d:first-child{margin-top:0}
 </style>
-<header class="top"><h1>Mes nuits</h1><button type="button" class="sync" id="sync" aria-live="polite"></button><button class="btn sm" id="fab"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Saisir</button><p id="sum"></p></header>
+<header class="top">
+  <h1>Journal santé</h1>
+  <button type="button" class="sync" id="sync" aria-live="polite"></button>
+  <button class="btn sm" id="fab"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Saisir</button>
+  <p id="sum"></p>
+</header>
 <div class="note" id="note"></div>
-<div class="card chart">
-  <div class="bar">
-    <div class="kpi"><b id="kN">—</b><span id="kT">mauvaises nuits</span></div>
-    <div class="thr"><span class="lab">Mauvaise nuit dès</span><div class="seg" id="thr" role="group" aria-label="Mauvaise nuit dès"><button data-t="1" aria-label="dès 1 interruption">1</button><button data-t="2" aria-label="dès 2 interruptions">2</button><button data-t="3" aria-label="dès 3 interruptions">3</button></div></div>
-    <div class="seg" id="hSeg" role="group" aria-label="Période"><button data-p="7">7 j</button><button data-p="14">14 j</button><button data-p="30">30 j</button><button data-p="60">60 j</button></div>
-  </div>
-  <div class="leg" id="leg"></div>
-  <div class="fig" id="fig"><svg id="vns" role="img" aria-label="Pas et consommations de la journée au-dessus de l’axe, nuit suivante en dessous"></svg><div class="tip" id="tip"></div></div>
+<div class="bar"><span class="lab">Période affichée</span><div class="seg" id="pSeg" role="group" aria-label="Période des graphiques"><button data-p="7">7 j</button><button data-p="14">14 j</button><button data-p="30">30 j</button></div></div>
+
+<div class="card">
+  <div class="ch"><h2>Ce que j’ai consommé</h2><span class="r" id="cR"></span></div>
+  <div class="leg" id="cLeg"></div>
+  <div class="fig" id="cFig"><svg id="cSvg" role="img" aria-label="Repas, collations et alcool par jour"></svg><div class="tip"></div></div>
 </div>
+<div class="card">
+  <div class="ch"><h2>Ma santé</h2><span class="r" id="hR"></span></div>
+  <div class="leg" id="hLeg"></div>
+  <div class="fig" id="hFig"><svg id="hSvg" role="img" aria-label="Symptômes par jour et nuit suivante"></svg><div class="tip"></div></div>
+</div>
+<div class="card">
+  <div class="ch"><h2>Ce qui atténue ou aggrave</h2><span class="r" id="fR"></span></div>
+  <div class="leg" id="fLeg"></div>
+  <div class="fig" id="fFig"><svg id="fSvg" role="img" aria-label="Pas et stress au travail par jour"></svg><div class="tip"></div></div>
+</div>
+
 <style>
-.hh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(3.5ch,auto) minmax(3.5ch,auto);gap:4px 16px;align-items:center}
-.hh.hd{padding:14px 0 10px;border-bottom:1px solid var(--soft)}
-.hh.r{padding:12px 0;border-bottom:1px solid var(--soft)}.hh.r:last-child{border-bottom:0}
-.hh .nm{font-weight:600;font-size:15px;line-height:1.25}.hh .nm small{display:block;font-weight:400;color:var(--mut);font-size:13.5px}
-.hh svg{display:block}.hh .t{text-align:right;font-weight:600;font-size:14px;white-space:nowrap}.hh .t.m{color:var(--mut);font-weight:500}
-@media(max-width:480px){.hh{gap:4px 10px}.hh .nm{font-size:14px}.hh .nm small{font-size:12.5px}}
+.ir{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--soft)}
+.ir.hd{border:0;padding:10px 0 0}.ir .nm{font-weight:600}.ir .nm small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.ir.btnrow{cursor:pointer}
+.pv{display:flex;align-items:center;gap:8px;white-space:nowrap;justify-content:flex-end}.pv b{font-size:15px;font-weight:600;min-width:3.6ch;text-align:right}
+.d10{display:flex;gap:2px}.d10 i{width:7px;height:7px;border-radius:50%;background:var(--closed)}.d10 i.b{background:var(--red)}
+.sub{font-size:13px;font-weight:600;color:var(--ink2);margin:16px 0 0}
+.empty{font-size:14px;color:var(--ink2);margin:10px 0 4px}
+@media(max-width:480px){.d10{display:none}}
 </style>
 <div class="card">
-  <div class="ch"><h2>Habitudes suivies</h2><span class="lab">1 point = 1 unité · pas : 2 000</span></div>
-  <div class="hh hd"><span class="lab">Habitude</span><span class="lab">Volume</span><span class="lab" style="text-align:right">7 j</span><span class="lab" style="text-align:right">14 j</span></div>
-  <div id="habits"></div>
+  <div class="ch"><h2>Ce qui accompagne mes symptômes</h2><div class="seg" id="aPer" role="group" aria-label="Période d’analyse"><button data-n="30">30 j</button><button data-n="90">90 j</button><button data-n="365">1 an</button></div></div>
+  <div class="seg" id="aOut" role="group" aria-label="Symptôme analysé" style="margin:6px 0 2px"></div>
+  <div id="aBody"></div>
+  <p class="hint">Part des jours avec ce symptôme selon ce qui l’a précédé. Association, pas cause.</p>
 </div>
-<div class="card">
-  <div class="ch"><h2>Indices</h2><div class="seg" id="aSeg" role="group" aria-label="Période d’analyse"><button data-n="30">30 n</button><button data-n="90">90 n</button><button data-n="365">1 an</button></div></div>
-  <div id="rank"></div>
-  <p class="foot">Part de mauvaises nuits selon la veille. Association, pas cause.</p>
-</div>
+
 <style>
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:4px 28px;padding-bottom:6px}
+.srch{display:flex;gap:8px;margin:8px 0 6px}
+.srch input{flex:1;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chip{min-height:36px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip small{font-weight:500;color:var(--mut)}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}.chip.on small{color:var(--closed)}
+</style>
+<div class="card">
+  <div class="ch"><h2>Explorer un aliment</h2><span class="r" id="xR"></span></div>
+  <div class="srch"><input id="xIn" type="search" placeholder="Ail, lait, Poulet au beurre…" aria-label="Chercher un aliment, un ingrédient ou une recette" autocomplete="off"></div>
+  <div class="sugg" id="xSug"></div>
+  <div id="xBody"></div>
+</div>
+
+<style>
+.more{padding-top:4px;padding-bottom:4px}.more summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;min-height:44px;display:flex;align-items:center}.more summary::-webkit-details-marker{display:none}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:4px 28px;padding-bottom:8px}
 .fld{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--soft)}
 .fld label{font-weight:600}.fld small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
 .fld input{width:8ch;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px;text-align:right}
-.pvw[hidden]{display:none}.pvw{background:var(--chip);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:14px}
+.fld input.wide{width:min(100%,16rem);text-align:left}
 .sfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.pvw[hidden]{display:none}.pvw{background:var(--chip);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:14px}
 </style>
-<details class="card more" style="padding-top:4px;padding-bottom:4px" id="reg">
-  <summary>Sauvegarde et réglages</summary>
+<details class="card more" id="reg">
+  <summary>Sauvegarde, recettes et réglages</summary>
   <div class="fgrid">
     <div><div class="lab" style="margin:4px 0 8px">Copie de sauvegarde</div>
       <p class="hint" style="margin:0" id="bkTxt"></p>
@@ -122,44 +136,59 @@ button,input{font:inherit;color:inherit}
       <input type="file" id="file" accept=".json,application/json" hidden>
       <div id="pv" class="pvw" hidden><p id="pvTxt" style="margin:0 0 10px"></p><div class="sfoot" style="margin:0"><button class="btn sm" id="merge">Fusionner</button><button class="btn sec sm" id="repl">Remplacer tout</button><button class="btn sec sm" id="cancel">Annuler</button></div></div>
       <p class="hint" id="ioMsg" role="status"></p>
-      <p class="hint">Tes saisies restent dans ce navigateur. La copie est un fichier .json à ranger dans iCloud Drive; « Charger une copie » la réimporte ici ou sur un autre appareil.</p></div>
+      <p class="hint">Tes saisies restent dans ce navigateur. La copie est un fichier .json à ranger dans iCloud Drive. Une copie de « Mes nuits » peut aussi être chargée.</p></div>
+    <div><div class="lab" style="margin:4px 0 8px">Recettes Airtable</div>
+      <p class="hint" style="margin:0" id="recTxt"></p>
+      <div class="fld"><label for="pat">Jeton d’accès Airtable<small>Lecture seule sur Recettes_Repas · gardé sur cet appareil</small></label><input id="pat" class="wide" type="password" autocomplete="off" placeholder="pat…"></div>
+      <div class="sfoot"><button class="btn sm" id="recLoad">Recharger mes recettes</button></div>
+      <p class="hint" id="recMsg" role="status"></p></div>
     <div><div class="lab" style="margin:4px 0 2px">Plafonds par jour (rouge dans le graphique)</div><div id="fCaps"></div></div>
     <div><div class="lab" style="margin:4px 0 2px">Verres standards par unité</div><div id="fStd"></div>
       <p class="hint">Un cocktail contient souvent plus d’un verre standard (13 g d’alcool au Canada).</p></div>
-    <div><div class="lab" style="margin:4px 0 8px">Quand saisis-tu ta nuit ?</div>
-      <div class="seg" id="nvSeg" role="group" aria-label="Moment de saisie de la nuit"><button data-nv="1">Le matin</button><button data-nv="0">Le soir</button></div>
-      <p class="hint">Le matin : la nuit notée est celle qui vient de finir, sa veille est le jour d’avant. Le soir : la nuit notée suit la journée.</p>
-</div>
   </div>
 </details>
 </div>
+
 <style>
 .sheet{position:fixed;inset:0;z-index:10;display:none}.sheet.on{display:block}
 .sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.35)}
-.panel{position:absolute;right:0;top:0;bottom:0;width:min(100%,520px);background:var(--bg);overflow-y:auto;padding:18px;overscroll-behavior:contain}
-@media(max-width:600px){.panel{top:auto;max-height:92vh;border-radius:24px 24px 0 0;padding:16px 12px 24px}}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(100%,540px);background:var(--bg);overflow-y:auto;padding:18px;overscroll-behavior:contain}
+@media(max-width:600px){.panel{top:auto;max-height:94vh;border-radius:24px 24px 0 0;padding:16px 12px 28px}}
 .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.ph h2{margin:0;font-size:18px;font-weight:600}
 .rnd{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}.rnd:disabled{opacity:.35;cursor:default}
 .daybar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .dlab{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}.dlab b{font-size:17px;font-weight:600}.dlab input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 .sc{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:14px 16px;margin-bottom:12px}
-.sc .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.sc .t span{font-size:12.5px;color:var(--mut)}
-.row{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--soft)}.row:first-of-type{border-top:0}
+.sc .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.sc .t span{font-size:12.5px;color:var(--mut);text-align:right}
+.row{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--soft)}
 .row .nm{flex:1;font-weight:600;display:flex;align-items:center;gap:9px}
 .step{display:flex;align-items:center;gap:6px}
 .step button{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1}
 .step button.p{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .step output{min-width:2ch;text-align:center;font-size:20px;font-weight:600}
-.pin{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}
-.pin input{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:22px;font-weight:600;width:min(100%,11ch)}
-.tiers{display:flex;gap:8px;flex-wrap:wrap}
-.tier{height:36px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:13px}
-.tier[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}.tier i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}.tier[aria-pressed=true] i{background:currentColor}
-.gh{margin:10px 0 2px}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tgl{min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tgl i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}
+.tgl[aria-pressed=true]{background:var(--redbg);color:var(--redt);border-color:var(--redbg)}.tgl[aria-pressed=true] i{background:var(--red);border-color:var(--red)}
+.tgl.ok[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}.tgl.ok[aria-pressed=true] i{background:var(--card);border-color:var(--card)}
+.meal{padding:8px 0;border-top:1px solid var(--soft)}.meal>b{display:block;font-weight:600;margin-bottom:6px}
+.items{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.it{display:inline-flex;align-items:center;gap:2px;background:var(--chip);border-radius:18px;padding:0 2px 0 12px;min-height:36px;font-size:13.5px;font-weight:600}
+.it small{color:var(--mut);font-weight:500;margin-left:4px}
+.it button{width:32px;height:32px;border:0;background:none;border-radius:16px;cursor:pointer;color:var(--mut);font-size:16px}
+.add{display:flex;gap:6px}.add input{flex:1;height:40px;border-radius:20px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.ac{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pin{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pin input{height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:20px;font-weight:600;width:min(100%,10ch)}
+.tier{min-height:36px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-weight:600;cursor:pointer;font-size:13px}
+.tier[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));column-gap:18px}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--chip);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--ink)}.tag.warn{background:var(--card);border:1px solid var(--line)}.tag.warn i{background:#8A8E95}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="bd" id="bd"></div>
-  <div class="panel">
+  <div class="panel" id="panel">
     <div class="ph"><h2 id="shT">Saisie</h2><button class="rnd" id="close" aria-label="Fermer"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
     <div class="daybar">
       <button class="rnd" id="prev" aria-label="Jour précédent"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -168,24 +197,36 @@ button,input{font:inherit;color:inherit}
     </div>
     <div id="sform"></div>
     <div class="sfoot"><span id="dState" class="tag warn"><i></i>Journée non saisie</span><button class="btn sec sm" id="markDay">Rien d’autre à noter</button><button class="btn sec sm" id="clearDay">Effacer la journée</button></div>
+    <p class="hint">La nuit de ce soir se note demain matin, dans « Nuit dernière ».</p>
   </div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <pattern id="hat" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" style="stroke:var(--ink);stroke-width:1.2"/></pattern>
 <pattern id="hatr" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" style="stroke:var(--red);stroke-width:1.2"/></pattern>
 </defs></svg>
+
+<script id="recettes" type="application/json">[{"id":"recstBnaK6xeBttIr","n":"Bhaji à l'oignon (beignets indiens à l'oignon)","p":"Aucune","t":"Accompagnement","i":["persil plat","lime","oignons émincés","ail","gingembre","farine de pois chiches","curcuma moulu","cumin moulu","coriandre moulue","sel et poivre"]},{"id":"recQjEqDLSjoLJfvN","n":"Bols-repas aux patates douces épicées et au halloumi","p":"Aucune","t":"Bol-repas","i":["beurre","assaisonnement au chili","poudre d'oignon","coriandre moulue","sauce sriracha","patates douces en cubes","halloumi","huile d'olive","yogourt grec nature","tahini","jus de citron","ail","quinoa cuit","chou rouge tranché","bulbe de fenouil moyen","pois mange-tout","menthe fraîche","sel et poivre"]},{"id":"reckWyE3BULkW8FRw","n":"Boulettes de porc asiatiques, sauce au gingembre et au sésame","p":"Porc","t":"Poêlée","i":["oignons verts","gingembre","ketchup","sauce soya","sirop d'érable","huile de sésame","bouillon de poulet","fécule de maïs","graines de sésame rôties","huile végétale","ail","œuf","porc haché","sel et poivre"]},{"id":"recDiY37GgliBJ53r","n":"Braisé de porc à la bière","p":"Porc","t":"Mijoté","i":["rôti de porc désossé d'environ 1","huile d'olive","oignons moyens","beurre","bière forte","sel et poivre"]},{"id":"rec5mXtSTNwujq8BZ","n":"Bucatinis au poireau, au bacon et aux noix de pin","p":"Porc","t":"Pâtes","i":["tranches de bacon","persil frisé","noix de pin grillées","gros poireau entier","beurre","ail","bucatinis","fromage cheddar râpé","sel et poivre","eau"]},{"id":"recyuR91X7x2KbDmt","n":"Burgers d'aubergine","p":"Aucune","t":"Burger","i":["aubergine","farine tout usage","œuf","lait","sel à l'ail","chapelure panko","parmesan ou cheddar vieilli râpé","huile d'olive","sauce marinara","pains à hamburger","tranches de cheddar","roquette","sel et poivre"]},{"id":"rec2JLOQlk0jclJyq","n":"Bœuf bourguignon (le meilleur)","p":"Bœuf","t":"Mijoté","i":["beurre","farine tout usage","lard salé entrelardé","paleron ou palette de bœuf désossée","huile d'olive","gros oignon","carotte","ail","brandy","vin rouge","bouillon de bœuf réduit en sel","thym frais","feuille de laurier","champignons blancs","petits oignons perlés","persil frais"]},{"id":"recVcOyrXP0SlV8WK","n":"Bœuf à la coréenne","p":"Bœuf","t":"Sauté","i":["poivrons rouges","oignon rouge","huile végétale","bœuf haché maigre","ail","sauce soya réduite en sodium","pâte de piment coréenne","basilic thaï frais","miel","huile de sésame grillé"]},{"id":"recUD9FaMi8tQxGwF","n":"Cari de poulet et poivrons rouges, sauce lime-coriandre","p":"Poulet","t":"Cari","i":["huile d'olive","hauts de cuisse de poulet désossés","poudre de cari","sel","oignon blanc","poivrons rouges","ail","grains de poivre","graines de coriandre","gingembre frais","raisins secs dorés","cannelle moulue","jus de lime","pâte de tomates","bouillon de poulet","lait de coco","coriandre fraîche","oignon vert","sirop d'érable","quartiers de lime","riz ou nouilles de riz"]},{"id":"rec18GaIYJslEJIcm","n":"Cari de tofu aux épinards et aux petits pois","p":"Tofu","t":"Cari","i":["tofu mi-ferme","sel","oignon","huile végétale","ail","gingembre frais","poudre de cari","graines de coriandre","pâte de tomates","bouillon de légumes ou de poulet","lait de coco","petits pois surgelés","bébés épinards","yogourt nature","coriandre fraîche"]},{"id":"recRXLYITsJzBwqIx","n":"Chili rapide","p":"Bœuf","t":"Mijoté","i":["huile végétale","oignon rouge moyen","bœuf haché mi-maigre","assaisonnement au chili à la mexicaine","sucre","haricots rouges","tomates broyées","bicarbonate de soude","fromage râpé","tomate fraîche","coriandre fraîche","oignons verts","maïs surgelé"]},{"id":"recGg0M5iP3DRl190","n":"Chili à la viande","p":"Bœuf","t":"Mijoté","i":["beurre","gros oignon","poivrons rouges","ail","bœuf haché","cumin moulu","sel à l'ail","paprika fumé","chipotle moulu","cacao en poudre","sirop d'érable","pâte de tomates","tomates broyées en conserve","sel","haricots rouges en conserve","coriandre fraîche","oignon vert","cheddar râpé","crème sure","maïs en grains","poivre"]},{"id":"recask2Ue8HIybCv0","n":"Coquilles géantes farcies à la courge, aux épinards et au fromage","p":"Aucune","t":"Pâtes","i":["coquilles géantes","sauce tomate","mozzarella","huile d'olive","courge musquée en cubes","ail","épinards","fontina râpé","parmesan râpé","œuf","sel et poivre"]},{"id":"recLONni2sjUahIWV","n":"Couscous israélien au poisson et aux légumes","p":"Poisson","t":"Mijoté","i":["couscous israélien","bouillon de poulet","concombre anglais","poivron jaune","oignons verts","beurre","tomates cerises","filets de poisson blanc sans peau"]},{"id":"rec4VcnMju96Q5NYY","n":"Couscous à la marocaine","p":"Agneau","t":"Poêlée","i":["couscous","agneau haché","mélange de légumes surgelés de type asiatique","garam masala","menthe fraîche","huile d'olive","raisins secs dorés"]},{"id":"recTKvkoxBTC7XBbT","n":"Crevettes grillées au fromage","p":"Fruits de mer","t":"Grillades","i":["paprika fumé","graines de cumin","graines de coriandre","cassonade","citron","grosses crevettes crues décortiquées","beurre","ail","oignons verts","tomates cerises","tranches minces de pied-de-vent","coriandre fraîche","sel et poivre"]},{"id":"recRA3XDnO3p9mZRc","n":"Croquettes de quinoa, poivron et épinards, sauce crémeuse curcuma-harissa","p":"Aucune","t":"Au four","i":["huile d'olive","quinoa cuit","gros œufs","oignons verts","farine tout usage","épinards","poivron rouge","flocons d'avoine à cuisson rapide","coriandre ou basilic frais","sauce piquante harissa","poudre de cari","sel","mayonnaise","ail","citron","miel ou sirop d'érable","curcuma moulu","poivre"]},{"id":"rec27Ja9QmnuLH1q2","n":"Crêpes de lentilles corail et chou-fleur à l'indienne","p":"Lentilles","t":"Au four","i":["chou-fleur en fleurons","beurre","huile d'olive","garam masala moulu","cari en poudre","sel","vinaigre blanc","sucre blanc","graines de coriandre","graines de cumin","oignon rouge moyen","lentilles corail sèches","ail","huile de canola","fécule de maïs","poudre à pâte","cumin moulu","yogourt grec nature 5 %","menthe fraîche","coriandre fraîche"]},{"id":"recflqp4TyJuzA8Ft","n":"Cuisses de poulet, sauce crémeuse à la moutarde et à l'estragon","p":"Poulet","t":"Mijoté","i":["cuisses de poulet avec la peau","beurre","huile de canola","farine tout usage","vin blanc sec","bouillon de poulet","moutarde de dijon","feuilles de laurier","crème épaisse à cuisson 15 %","estragon frais","sel et poivre"]},{"id":"recBNq5P5ybs5bPAT","n":"Curry de saumon miso & noix de coco","p":"Poisson","t":"Cari","i":["huile végétale","oignons rouges émincés","gingembre frais haché","ail","miso blanc","lait de coco","filet de saumon","bébés épinards","jus de lime","sel et poivre","riz basmati cuit","basilic frais","coriandre fraîche"]},{"id":"recZDaQvtF1r4xrKn","n":"Curry jaune au porc","p":"Porc","t":"Cari","i":["beurre","filet de porc","oignon jaune","poivron rouge","gingembre frais râpé","pâte de curry jaune","crème à cuisson 15 %","lait 3","sauce de poisson","cassonade","coriandre fraîche et/ou basilic thaï","riz blanc","sriracha","sel et poivre"]},{"id":"recV1mkmfR8om2bgG","n":"Côtelettes de porc, sauce au cumin et ananas","p":"Porc","t":"Poêlée","i":["ail","graines de cumin","huile de canola","jus d'ananas","crème à cuisson 15 %","côtelettes de porc de 2","sel et poivre"]},{"id":"recwsX6l0HwaEuXWK","n":"Cœurs d'artichauts frits avec sauce dijonnaise aux herbes","p":"Aucune","t":"Accompagnement","i":["cœurs d'artichauts","farine tout usage","œufs","chapelure panko","origan séché","citron","huile en vaporisateur","mayonnaise","moutarde de dijon","jus de citron","petit bouquet d'herbes fraîches","sel et poivre"]},{"id":"recyvvgdTapNw7EzF","n":"Filets de porc à la moutarde, salade de roquette","p":"Porc","t":"Poêlée","i":["moutarde de dijon","miel","huile d'olive","vinaigre de cidre","flocons de piment broyé","filets de porc de 340 g","bulbe de fenouil","oranges","roquette","canneberges séchées"]},{"id":"rec7UEn0mC7lUNggC","n":"Frites de courgettes au parmesan et herbes","p":"Aucune","t":"Accompagnement","i":["courgettes vertes","farine tout usage","chapelure","œufs","parmesan râpé","assaisonnement à l'italienne","huile d'olive","sel et poivre"]},{"id":"recSFnfj15VOE2JrP","n":"Galettes de bœuf haché façon « Texas Roadhouse roadkill »","p":"Bœuf","t":"Poêlée","i":["bœuf haché maigre","sauce worcestershire","moutarde de dijon","œuf","assaisonnement pour bifteck de montréal","sel","beurre","oignons jaunes moyens","champignons de paris","monterey jack râpé"]},{"id":"recco4la1yWk38m29","n":"Gnocchis one pot au mozzarella et tomates fraîches","p":"Aucune","t":"Pâtes","i":["gnocchis sous vide","sauce tomate","ricotta ou crème","boule de mozzarella fraîche","basilic frais","tomate fraîche","parmigiano reggiano râpé"]},{"id":"reckBUZzBoWGIgR5s","n":"Gratin de porc et purée","p":"Porc","t":"Au four","i":["pommes de terre","filet de porc","sauge fraîche","cheddar","prosciutto","huile d'olive","huile d'olive extra vierge","sel de mer et poivre noir"]},{"id":"recyCaW0vC1Z6f6cW","n":"Gratin de rigatonis aux poireaux et à la courge","p":"Aucune","t":"Pâtes","i":["courge butternut en cubes","huile d'olive","rigatonis","poireaux","petit oignon","ail","beurre","farine tout usage non blanchie","bouillon de poulet","lait","épinards frais","flocons de piment fort","muscade","cheddar râpé","parmigiano reggiano râpé","sel et poivre"]},{"id":"rec4RwLDyaISWx3wn","n":"Guédilles aux crevettes et au céleri rémoulade","p":"Fruits de mer","t":"Sandwich","i":["crème sure","moutarde à l'ancienne","huile d'olive","ail","petites crevettes nordiques cuites","céleri-rave râpé","concombre en dés","persil plat","pains à hot-dog","sel et poivre"]},{"id":"recvNx4zO1323SVpR","n":"Jambon au four à l'érable","p":"Porc","t":"Au four","i":["jambon fumé dans l'épaule avec l'os d'environ 3 kg","sirop d'érable","cidre","bouillon de poulet","poivre noir moulu"]},{"id":"recuQq9cCATW5Z1Vi","n":"Lasagne al ragù à la béchamel","p":"Bœuf","t":"Pâtes","i":["ail","huile d'olive","oignon","carotte","céleri","bœuf haché maigre","vin rouge","bouillon de poulet","tomates en dés en conserve","pâte de tomates","flocons de piment broyé","romarin frais","beurre","farine tout usage","lait","mozzarella râpée","parmesan râpé","pâtes à lasagne sans précuisson","herbes au choix"]},{"id":"recSL0xx7123JYDhe","n":"Lasagne aux légumes one pot","p":"Aucune","t":"Pâtes","i":["beurre","oignon moyen","carotte moyenne","branche de céleri","zucchini moyen","petit poivron rouge","piment de cayenne moulu","graines de fenouil moulues","sauce tomate pour pâtes","protéine végétale texturée","mafaldines ou pâtes à lasagne ondulées","mozzarella râpée","basilic frais","sel et poivre"]},{"id":"reco0esSxBep0k9JZ","n":"Lasagne crémeuse aux légumes et saucisses","p":"Porc","t":"Pâtes","i":["champignons blancs","oignon","céleri","carotte","ail","chair de saucisses italiennes douces","huile d'olive","tomates italiennes en dés en conserve","bouillon de poulet","origan séché","flocons de piment broyé","beurre","farine tout usage non blanchie","lait","parmesan râpé","pâtes à lasagne","mozzarella râpée"]},{"id":"recFGJEe9wfjrSaPx","n":"Le meilleur burger végé aux lentilles","p":"Lentilles","t":"Burger","i":["huile d'olive","oignons verts","courgettes râpées","ail haché","cari moulu","lentilles bleues ou vertes en conserve","chapelure","œuf","basilic frais","huile végétale","mayonnaise","pains à burger briochés","aubergine grillée","courgette grillée","poivron rôti","feuilles de laitue iceberg","tomate"]},{"id":"recMRFctpWu9TZU2D","n":"Macaroni au fromage de Chef Oli","p":"Aucune","t":"Pâtes","i":["macaronis","beurre","farine tout usage","lait 3","cheddar vieilli râpé","moutarde en poudre","paprika","chapelure nature","sel et poivre"]},{"id":"rec9timpEVdkILYpH","n":"Macaroni chinois (le meilleur)","p":"Porc","t":"Sauté","i":["porc haché mi-maigre","huile de canola","sauce soya claire","cassonade dorée","fécule de maïs","sauce soya foncée","huile de sésame","macaroni","brocoli","oignon jaune","ail","carotte râpée"]},{"id":"recyZ9ycPJRj5vOei","n":"Mijoté de bœuf aux légumes","p":"Bœuf","t":"Mijoté","i":["sel","poivre","épices italiennes","farine tout usage","cubes de bœuf à ragoût","huile de canola","vin rouge","gros oignon espagnol","ail","pâte de tomates","grosses carottes","grosses pommes de terre russet","patate douce","céleri","feuilles de laurier","sauce worcestershire","bouillon de bœuf"]},{"id":"recYobBt20UyLN4UN","n":"Mijoté de bœuf et sauce aux carottes","p":"Bœuf","t":"Mijoté","i":["huile végétale","cubes de bœuf à ragoût","oignons","pâte de tomates","carottes","jus de carotte","paprika doux","romarin","origan frais","pommes de terre grelots","sel et poivre"]},{"id":"recE80WdvxnpfFGia","n":"Nouilles ramen au porc et aux aubergines","p":"Porc","t":"Pâtes","i":["beurre","petites aubergines","porc haché","oignons verts","gingembre frais","ail","paquets de nouilles ramen de 85 g","arachides","coriandre ou basilic thaï frais","bouillon de bœuf","mirin","sauce soya claire","cassonade ou sirop d'érable","vinaigre de riz","sambal oelek","fécule de maïs","sel et poivre"]},{"id":"rec4Y83RDucmMJewl","n":"Nouilles ramen crémeuses au cari rouge","p":"Tofu","t":"Pâtes","i":["tofu ferme","huile végétale","ail","gingembre frais","pâte de cari rouge","pâte de tomates","lait de coco","lime","nouilles ramen sèches","maïs en grains frais ou surgelé","oignons verts","graines de sésame grillées","sel"]},{"id":"recp05FlpWlWgiJ7J","n":"Nouilles ramen épicées au poulet au miel","p":"Poulet","t":"Pâtes","i":["miel","jus d'orange","poitrines de poulet","huile d'olive","nouilles ramen instantanées","carottes","épinards","oignon vert","graines de sésame","ail","sauce soya","piment de cayenne broyé"]},{"id":"recntJ9yGLmgy9e3U","n":"Nouilles soba sautées au porc, sauce sésame, champignons et shiso","p":"Porc","t":"Sauté","i":["nouilles soba","longe de porc émincée","champignons","gros oignon jaune","huile","shiso vert","graines de sésame","ail","huile de sésame","sauce soya","sirop d'érable","vinaigre de riz","gingembre en poudre","fécule de maïs"]},{"id":"recKqsniR93h3yNDB","n":"Nouilles soba sautées aux légumes et crevettes à la moutarde de Dijon","p":"Fruits de mer","t":"Sauté","i":["crevettes moyennes décortiquées","nouilles soba","poivron rouge","oignon blanc","ail","gingembre frais","carotte","fèves germées","moutarde de dijon","sauce soya allégée","coriandre fraîche","sriracha","cari en poudre","huile végétale","sel et poivre"]},{"id":"recLAuYQ8TtQXQi8o","n":"Omelette aux asperges, bacon et fromage","p":"Œufs","t":"Poêlée","i":["tranches de bacon","paquet d'asperges fraîches","œufs","lait","fromage le champaître","poivre"]},{"id":"rec42QzxLvZiqAxH7","n":"One pot de couscous aux boulettes de merguez","p":"Agneau","t":"Mijoté","i":["saucisses merguez","huile d'olive","courgettes","poivron rouge","ail","cumin moulu","curcuma","bouillon de poulet","raisins secs","couscous","tomates cerises","menthe fraîche","quartiers de citron"]},{"id":"recRq4gb6LftdPL8J","n":"One pot pasta aux olives, tomates et petits pois","p":"Aucune","t":"Pâtes","i":["beurre salé","oignon jaune","ail","farfalles ou autres pâtes courtes","bouillon de poulet ou de légumes","sel","olives kalamata dénoyautées","petits pois surgelés","tomates cerises","citron","ricotta","ciboulette","poivre"]},{"id":"recxP9yZ1h1wPhuKj","n":"Orzo crémeux aux crevettes et asperges one pot","p":"Fruits de mer","t":"Pâtes","i":["beurre","petites crevettes crues décortiquées","ail","grosse échalote française","orzo","vin blanc","crème à cuisson 15 %","bouillon de poulet","paquet d'asperges fines","jus de citron","zeste de citron","ciboulette","huile d'olive","sel et poivre"]},{"id":"recYhBLum4RsVDO5d","n":"Orzo crémeux poulet et cheddar","p":"Poulet","t":"Pâtes","i":["orzo","brocoli","poitrines de poulet sans peau","lait","cheddar râpé","beurre","farine","huile d'olive","sel et poivre"]},{"id":"recig3s7O4IDoJDpN","n":"Osso buco","p":"Veau","t":"Mijoté","i":["farine tout usage","jarret de veau d'environ 5 cm d'épaisseur","huile d'olive","oignons","vin blanc sec","tomates en dés en conserve","céleri","carottes","ail","bouillon de bœuf","pâte de tomates","thym séché","feuille de laurier","citrons","persil"]},{"id":"reczVKPuiBFXtnLhG","n":"Papillotes de saumon à l'harissa et couscous israélien","p":"Poisson","t":"Au four","i":["couscous israélien","bouillon de légumes","beurre","filets de saumon sans peau de 225 g","citron","harissa","tomates cerises en grappe","fines herbes fraîches","sel et poivre"]},{"id":"recuBU7BqROduLB5B","n":"Penne façon poutine à la viande","p":"Bœuf","t":"Pâtes","i":["penne","oignon","beurre","bœuf haché maigre","pâte de tomates","farine tout usage","petits pois surgelés","bouillon de bœuf sans sel ajouté","fromage en grains","brocoli"]},{"id":"recMm7wt0CpZTGE9Q","n":"Pennes au pesto de basilic et d'épinards","p":"Aucune","t":"Pâtes","i":["huile d'olive","crème 35 %","ail","graines de tournesol","jeunes épinards","basilic frais","persil frais","oignon vert","pennes","parmesan râpé","sel et poivre"]},{"id":"recFnT0ff8UkkmG1N","n":"Pilaf one pot de poulet aux oignons","p":"Poulet","t":"Mijoté","i":["hauts de cuisse de poulet désossés","huile d'olive","oignons jaunes","échalotes françaises","ail","riz au jasmin","bouillon de poulet","persil","sel et poivre"]},{"id":"recA1yIQ9123tMVrr","n":"Plaque de saumon à la grecque, mayonnaise au pesto","p":"Poisson","t":"Au four","i":["pommes de terre rattes","huile d'olive","jus de citron","origan séché","sel","ail","mayonnaise","pesto","citron","graines de fenouil","herbes de provence","pavés de saumon avec la peau","tomates cerises","olives kalamata dénoyautées","poivre"]},{"id":"reciQ5jh6C6m5Qd0x","n":"Poitrines de poulet, sauce crème aux champignons","p":"Poulet","t":"Poêlée","i":["poitrines de poulet","huile végétale","beurre","champignons blancs ou café","vin blanc ou eau","oignon","bouillon de poulet","crème 35 %","moutarde de dijon","thym frais","ail","persil","estragon","sel et poivre"]},{"id":"recutH8JKfF35Q2Ca","n":"Potage Parmentier","p":"Aucune","t":"Soupe","i":["huile d'olive","poireaux","oignon","ail","pommes de terre","bouillon de volaille","sel et poivre"]},{"id":"rec2dpHBVTBGlBufP","n":"Poulet au beurre (le meilleur)","p":"Poulet","t":"Cari","i":["hauts de cuisse de poulet désossés","yogourt nature","ail","gingembre frais","garam masala","sel","lime","oignon","petit piment jalapeño","beurre","pâte de tomates","tomates en dés en conserve","bouillon de poulet","crème 35 %","coriandre fraîche"]},{"id":"recvHVNeEfE7WhvgA","n":"Poulet au paprika","p":"Poulet","t":"Mijoté","i":["farine tout usage","sel","hauts de cuisse de poulet désossés","beurre","oignon blanc haché","poivron rouge","ail","paprika","pâte de tomates","bouillon de poulet","lait","crème sure","persil frais","sel et poivre"]},{"id":"reca0LHoaVEk2h36l","n":"Poulet BBQ de ma voisine","p":"Poulet","t":"Grillades","i":["hauts de cuisse de poulet désossés","ketchup","sirop d'érable","jus d'orange","sauce aux piments et à l'ail","sauce worcestershire","saveur de fumée liquide","moutarde de dijon","poivre de cayenne"]},{"id":"recNvP3A62DRLiWZC","n":"Poulet cacciatore","p":"Poulet","t":"Mijoté","i":["cuisses de poulet","huile d'olive","champignons blancs","oignon","poivrons rouges","ail","vin blanc","tomates en dés en conserve","persil plat"]},{"id":"recO11TJ2W01N02zw","n":"Poulet croustillant à la marmelade","p":"Poulet","t":"Au four","i":["hauts de cuisse de poulet désossés","marmelade","chapelure panko","sauce soya","vinaigre de riz","flocons de piment"]},{"id":"recueApvGeYJms5sA","n":"Poulet croustillant, sauce sucrée-salée","p":"Poulet","t":"Sauté","i":["hauts de cuisse de poulet désossés","sauce soya","blanc d'œuf","vin de shaoxing ou vin blanc","fécule de maïs","huile pour la friture","sauce de poisson","beurre","sucre blanc","ail","gingembre frais","oignons verts","graines de sésame","poivre"]},{"id":"reco3GkwHcGIoAXQZ","n":"Poulet popcorn coréen","p":"Poulet","t":"Poêlée","i":["hauts de cuisse de poulet désossés sans peau","œuf","sel","poivre blanc","poudre d'ail","gingembre moulu","fécule de maïs","huile neutre","graines de sésame","oignons verts hachés","huile de sésame","gingembre frais finement râpé","ail","miel","sauce soya","gochujang","vinaigre de cidre de pomme","eau"]},{"id":"rec7CVqKIWNSwIjob","n":"Poulet à l'asiatique, sauce érable, beurre d'arachides et sésame","p":"Poulet","t":"Sauté","i":["concombres libanais","vinaigre de riz","sirop d'érable","sel","ail","sauce tamari","beurre d'arachides crémeux naturel","gingembre frais râpé","sambal oelek","huile de sésame grillé","hauts de cuisses de poulet désossés sans peau","poudre d'oignon","poudre d'ail","fécule de maïs","huile végétale","riz basmati cuit","oignons verts","graines de sésame grillées"]},{"id":"reciFg33Hsv02v4P0","n":"Poêlée de couscous israélien aux pois chiches","p":"Légumineuses","t":"Poêlée","i":["couscous israélien","paprika","oignon rouge","courgette","poivron rouge","huile d'olive","pois chiches en conserve","olives kalamata dénoyautées","menthe fraîche","sel","citron","feta émiettée"]},{"id":"recQIvd7RgvKkuOTI","n":"Pâtes au poulet, aux champignons et aux poires","p":"Poulet","t":"Pâtes","i":["huile d'olive","poitrines de poulet","oignon","ail","champignons","poires","épices à légumes trois fois par jour","bouillon de poulet","crème épaisse 35 %","pâtes moyennes ou courtes","parmesan râpé","sel et poivre"]},{"id":"recd3CYarOfhX76MQ","n":"Pâtes aux lardons, oignons et crème (carbonara à la française)","p":"Porc","t":"Pâtes","i":["pâtes sèches","lardons fumés allumettes","échalotes","ail","muscade râpée","vin blanc sec","crème fraîche ou fleurette","pecorino ou parmesan râpé","jaunes d'œufs","poivre du moulin","gros sel"]},{"id":"recdIai8jCtwpptpL","n":"Pâtes aux saucisses, au poireau et aux épinards","p":"Porc","t":"Pâtes","i":["saucisses de toulouse","beurre","poireau","bouillon de poulet","coquilles","bébés épinards","moutarde à l'ancienne"]},{"id":"recFUv8WD7rmogbbq","n":"Pâtes crémeuses aux noix et au citron","p":"Aucune","t":"Pâtes","i":["pâtes longues","beurre salé","noix de grenoble","ail","citron","crème à cuisson 15 %","thym frais","cheddar vieilli râpé","sel et poivre"]},{"id":"recsSgPuF2LPueTTj","n":"Pâtes à la courge et à la crème aux herbes (fettuccine alla zucca)","p":"Aucune","t":"Pâtes","i":["courge butternut d'environ 900 g","ail","huile d'olive","bouquets de sauge","crème 35 %","bouquet de romarin","fettuccines aux œufs","parmesan râpé","basilic","ciboulette","origan frais","persil plat"]},{"id":"recOW7U9s41SexpPV","n":"Pâtes à la ricotta & aux petits pois","p":"Aucune","t":"Pâtes","i":["fettucines ou pâtes au choix","huile d'olive","oignon","petits pois","ricotta","sel et poivre"]},{"id":"recVvGNme88lXBYD6","n":"Pâtes à la sauce crémeuse aux courges et au gouda fumé","p":"Aucune","t":"Pâtes","i":["portions de pâtes au choix","beurre","oignon","chair de potiron ou de courge cuite","pâte de tomates","moutarde de dijon","lait","gouda fumé"]},{"id":"rec1eNGFtzUxkFW7t","n":"Pâté au poulet avec croûte de pâte filo","p":"Poulet","t":"Au four","i":["sauce béchamel classique","beurre","poireau","branche de céleri","grosse carotte","poulet cuit en dés","petits pois surgelés","feuilles de pâte filo","sel et poivre"]},{"id":"recafcvvmxt98X3Fg","n":"Quinoa au poulet et aux pois chiches one pot aux saveurs marocaines","p":"Poulet","t":"Mijoté","i":["beurre","halloumi","hauts de cuisse de poulet désossés","oignon","ail","cumin moulu","curcuma moulu","cannelle moulue","bouillon de poulet","pois chiches en conserve","citron confit au sel","quinoa","olives vertes dénoyautées","zucchinis en dés","menthe fraîche","coriandre fraîche","amandes tranchées","huile d'olive","sel et poivre"]},{"id":"recgaSObOoEiptq7N","n":"Ragoût de porc à la crème et aux pommes","p":"Porc","t":"Mijoté","i":["beurre","épaule de porc en cubes","farine tout usage","oignons","ail","vin blanc sec","branche de thym frais","feuilles de sauge","bouillon de poulet","pommes cortland","crème à cuisson 15 %","sel et poivre"]},{"id":"recktp7F9LOakSQh4","n":"Ramen au porc et aux arachides","p":"Porc","t":"Sauté","i":["porc haché maigre","huile de sésame","oignon","ail","gingembre frais haché","poivron rouge","arachides hachées","arachides hachées grossièrement","bouillon de poulet","nouilles ramen","beurre d'arachide","sauce hoisin","sauce soya","miel","vinaigre de riz ou jus de lime","oignons verts"]},{"id":"recmEnj1TEeGp1N46","n":"Ramen au poulet et aux arachides","p":"Poulet","t":"Pâtes","i":["huile de sésame","poitrines de poulet","oignon","ail","gingembre frais","poivron rouge","arachides hachées","bouillon de poulet","sachets de nouilles ramen de 85 g","oignons verts","beurre d'arachide","sauce hoisin","sauce soya","peperoncinis piquants","miel"]},{"id":"rectw6d2XSZgNc2sN","n":"Risotto aux petits pois","p":"Porc","t":"Risotto","i":["petits pois surgelés","bacon","huile d'olive","oignon","riz arborio","vin blanc","bouillon de poulet","parmesan râpé"]},{"id":"recDscgBnd5Qt7Er6","n":"Risotto aux petits pois, à la menthe et au citron","p":"Aucune","t":"Risotto","i":["bouillon de légumes faible en sel","beurre","riz arborio","vin blanc","petits pois frais ou surgelés","menthe fraîche","zeste de citron","parmesan râpé"]},{"id":"recSXg8gsYOouRLG1","n":"Risotto à la courge butternut","p":"Aucune","t":"Risotto","i":["huile d'olive extra-vierge","oignon jaune moyen","sel de mer","courge butternut en petits cubes","ail","romarin ou sauge haché","riz arborio","vin blanc sec","bouillon de légumes","pecorino ou parmesan râpé","persil ou sauge","poivre noir"]},{"id":"recUukilQehaU4TGu","n":"Risotto à la courge poivrée, à l'ail rôti et au bacon fumé","p":"Porc","t":"Risotto","i":["riz arborio","bouillon de légumes","fond de veau","bacon fumé","courge poivrée","céleri","oignon","ail","huile d'olive","sauge fraîche","feuille de laurier","noix de pin","parmesan râpé","crème à cuisson 15 %","poivre"]},{"id":"recc8QT86H9bSZ8T0","n":"Riz au bœuf, brocoli et edamame","p":"Bœuf","t":"Sauté","i":["fécule de maïs","bouillon de bœuf","sauce soya foncée","sauce soya légère","sauce hoisin","miel","huile de sésame","gingembre frais râpé","ail","bœuf à sauté","huile végétale ou d'arachide","bouquets de brocoli","fèves germées","edamames écalés surgelés","oignon","riz cuit","champignons","graines de sésame","oignons verts"]},{"id":"recS4OUus3RtGDjeU","n":"Riz au poulet et chorizo d'Ethné de Vienne","p":"Poulet","t":"Mijoté","i":["poulet d'environ 1","ail","origan","graines de cumin","huile d'olive","saucisse chorizo","oignon espagnol","piments chipotle séchés","riz à grains courts","paprika fumé","bouillon de dinde","sel"]},{"id":"recuJJzhzzwt7yCUn","n":"Riz sauté porc et bok choys express","p":"Porc","t":"Sauté","i":["riz","huile d'olive","huile de sésame grillé","porc haché","oignons verts","champignons shiitakes","ail","origan séché","thym séché","bok choys","sauce tamari","mirin","piment chili doux"]},{"id":"recebBoYeyU3hXnXO","n":"Salade d'orzo au brocoli, à la pomme et au parmesan","p":"Aucune","t":"Salade","i":["orzo","tête de brocoli","échalote française","pomme rouge","mayonnaise","parmesan râpé","jus de citron","sucre","ail","sel et poivre"]},{"id":"rechZgXhBVjXjjfFe","n":"Salade de bœuf et nouilles à la thaïe","p":"Bœuf","t":"Salade","i":["jus de lime frais","cassonade","tamari ou sauce soya","sauce de poisson","huile de sésame","ail frais râpé","gingembre frais râpé","vermicelles de riz","huile d'olive","bœuf haché","miel liquide","concombres libanais","tomates cerises","oignon rouge","basilic thaï","coriandre fraîche","menthe fraîche","arachides concassées","échalotes frites croustillantes"]},{"id":"recvBO0Zz2ARaKyg8","n":"Salade de couscous perlé et de choux de Bruxelles","p":"Porc","t":"Salade","i":["tête d'ail","huile d'olive","choux de bruxelles","couscous perlé","bacon","abricots séchés ou autres fruits séchés","parmesan râpé","persil frais","graines de citrouille grillées","citron","miel","moutarde de dijon","sel et poivre"]},{"id":"rec0NDyOP7APDP2ka","n":"Salade de macaronis à la pancetta et au maïs","p":"Porc","t":"Salade","i":["crème sure","miel","poudre de chili","sauce piquante","zeste de lime","paprika fumé","pancetta ou bacon","pâtes courtes","maïs en grains surgelé ou frais","poivron rouge","avocat","piment jalapeño","coriandre fraîche","sel et poivre"]},{"id":"recn0auouzVnMg4EW","n":"Salade de pois chiches, concombre et herbes fraîches","p":"Légumineuses","t":"Salade","i":["pois chiches en conserve","céleri","concombre","oignon rouge","carotte","persil plat","basilic","coriandre fraîche","féta","citron","huile d'olive","vinaigre balsamique","fleur de sel","poivre"]},{"id":"recNztgbgtCAo0OJM","n":"Salade de quinoa, poulet, pois chiches et brocoli, sauce au cari","p":"Poulet","t":"Salade","i":["quinoa","bouillon de poulet","poulet cuit","têtes de brocoli","pois chiches","coriandre fraîche","citron","noix de cajou","ail","poudre de cari","miel","huile de pépins de raisin","sel et poivre"]},{"id":"recpl1OEerrxdDSJL","n":"Sauté de bœuf et brocoli teriyaki","p":"Bœuf","t":"Sauté","i":["huile de sésame","biftecks de surlonge de bœuf","brocolis","ail","gingembre frais","portions de riz ou de quinoa","sauce tamari ou soya réduite en sel","miel ou cassonade","vinaigre de riz","flocons de piment","fécule de maïs"]},{"id":"rec0Fj5UKz7qVKrdz","n":"Sauté de tofu et de légumes au sésame et au miel","p":"Tofu","t":"Sauté","i":["huile végétale","oignon","carotte","choux de bruxelles","tofu ferme","sauce tamari","huile de sésame","fécule de maïs","riz ou nouilles aux œufs","graines de sésame","miel","vinaigre de riz","sambal oelek"]},{"id":"recQaczVbNZObj2EW","n":"Spaghettis aux boulettes de viande et parmesan","p":"Porc","t":"Pâtes","i":["beurre non salé","petit oignon jaune","ail","pâte de tomates","coulis de tomates broyées","sucre","brin de thym ou feuille de laurier","basilic frais","porc haché","parmesan râpé","chapelure ou panko","persil italien","lait","gros œuf","sel","spaghettis","poivre"]},{"id":"recL8umfhdqxDr2Dd","n":"Tacos aux crevettes Bang Bang, salsa à la mangue","p":"Fruits de mer","t":"Sandwich","i":["petite mangue ataulfo","oignon vert","poivron rouge","piment jalapeño","jus de lime","gros avocat","tortillas de maïs de 15 cm","recette de crevettes bang bang","coriandre fraîche"]},{"id":"recX71fA4mKFOXUhA","n":"Tempeh mariné à la sauce soya et au vinaigre balsamique","p":"Tempeh","t":"Sauté","i":["tempeh","huile végétale","petits bok choys","portions de nouilles de riz","lime","radis frais","cassonade","vinaigre balsamique","sauce soya ou tamari","sambal oelek ou sriracha","huile de sésame"]},{"id":"reckzADgcXJd5hGKZ","n":"Tofu au beurre express","p":"Tofu","t":"Cari","i":["beurre végétal","petits oignons","ail","pâte de tomates","poudre de cari ou garam masala","morceau de gingembre de 1 cm","flocons de piment","tomates en dés en conserve","lait de coco","tofu ferme","coriandre fraîche","sel et poivre"]},{"id":"recw1XvcC8DqCtCYG","n":"Tofu BBQ grillé","p":"Tofu","t":"Grillades","i":["tofu extraferme","sauce soya","sirop d'érable","sauce worcestershire végane","huile d'olive","jus de lime","poudre d'oignon","poudre d'ail","paprika fumé"]},{"id":"recHRJvWJdnIBa8J6","n":"Tofu caramélisé à l'érable","p":"Tofu","t":"Sauté","i":["tofu extraferme","fécule de maïs","huile végétale","sirop d'érable","sauce soya réduite en sodium","gingembre moulu","sauce sriracha"]},{"id":"recQqy2q1fZTAEWIv","n":"Tofu général Tao","p":"Tofu","t":"Sauté","i":["sirop d'érable","sambal oelek","cassonade","ail","gingembre frais râpé","sauce soya","vinaigre de riz","pâte de tomates","beurre","bouillon de légumes","fécule de maïs","sel","tofu extraferme","huile de canola","huile de sésame","oignon vert","poivre du moulin"]},{"id":"reczIzl1Sq4KHLgVR","n":"Truite au four en papillote façon puttanesca","p":"Poisson","t":"Au four","i":["olives noires kalamata tranchées","beurre","câpres","jus de citron","zeste de citron","flocons de chili broyés","tomates cerises","ail","poivron jaune","filets de truite d'environ 225 g","persil italien ou origan frais","sel et poivre"]},{"id":"recpZm8LvfGgTNS4m","n":"Wok de nouilles de légumes","p":"Aucune","t":"Sauté","i":["nouilles soba","patate douce moyenne ou grosse","carottes","courgette","limes","petit oignon vert","gingembre frais","ail","graines de sésame","beurre d'arachide","miel","huile de sésame","sauce soya","piment broyé"]},{"id":"recSklXGNXx6JQOqN","n":"Wraps au poulet grillé","p":"Poulet","t":"Sandwich","i":["poitrines de poulet","huile d'olive","assaisonnement pour poulet","grandes tortillas","avocat","tomate","petit oignon rouge","bacon cuit","cheddar râpé","feuilles de laitue frisée verte","mayonnaise","moutarde à l'ancienne","miel","sel et poivre"]},{"id":"recWF5agEnCUsDQNQ","n":"Wraps au poulet piquant à la portugaise","p":"Poulet","t":"Sandwich","i":["poitrines de poulet désossées sans peau","paprika doux","poudre d'oignon","poudre d'ail","flocons de sel de mer","poivre noir concassé","huile d'olive","pâte de piment italienne","jus de citron frais","ail frais haché","gingembre frais haché","sucre extrafin","sel et poivre","pains pitas","mayonnaise","gouda","laitue iceberg"]}]</script>
 <script>
 {
 /* ---------- modèle ---------- */
-const VS=[{k:'biere',c:0,sh:'c',f:0,n:'Bière'},{k:'vin',c:0,sh:'c',f:1,n:'Vin'},{k:'cocktail',c:0,sh:'c',f:2,n:'Cocktail'},
- {k:'gras',c:1,sh:'s',f:0,n:'Repas gras'},{k:'laitier',c:1,sh:'s',f:1,n:'Produits laitiers'},
- {k:'chips',c:2,sh:'t',f:0,n:'Chips'},{k:'biscuits',c:2,sh:'t',f:1,n:'Biscuits'}];
-const NS=[{k:'reveil',sh:'d',f:0,n:'Réveils'},{k:'toilette',sh:'d',f:1,n:'Toilette'}];
-const GR=[{id:'alcool',n:'Alcool',u:'unités'},{id:'repas',n:'Repas',u:'repas'},{id:'grignote',n:'Collations',u:'portions'}];
-const KEYS=[...VS,...NS].map(i=>i.k),TIERS=[6000,8000,10000];
-const DEF={cap:{alcool:2,repas:2,grignote:1,nuit:1},sem:6,std:{biere:1,vin:1,cocktail:1},pasMin:6000,nv:true};
-let cfg=JSON.parse(JSON.stringify(DEF)),days={},hp=0,hpUser=0,ap=90,vh=-1,cur;
-const $=s=>document.querySelector(s);
+const AT={base:'appTfl1Xhm7lDB4TQ',table:'tbluTgg7cLcAUB63d'},REC_DATE='2026-12-19';
+const ALC=[{k:'biere',n:'Bière',f:0},{k:'vin',n:'Vin',f:1},{k:'cocktail',n:'Cocktail',f:2}];
+const SNK=[{k:'sj',n:'Salée de jour',g:'s',f:0,mom:'j'},{k:'ss',n:'Salée de soir',g:'s',f:1,mom:'s'},{k:'dj',n:'Sucrée de jour',g:'d',f:0,mom:'j'},{k:'ds',n:'Sucrée de soir',g:'d',f:1,mom:'s'}];
+const MEALS=[{k:'dej',n:'Déjeuner',mom:'j'},{k:'din',n:'Dîner',mom:'j'},{k:'sou',n:'Souper',mom:'s'}];
+const OUT=[{k:'vj',n:'Mal de ventre le jour',s:'Ventre jour'},{k:'vs',n:'Mal de ventre le soir',s:'Ventre soir'},{k:'nr',n:'Nuit avec réveils fréquents',s:'Réveils',night:1},{k:'nd',n:'Nuit avec problème de digestion',s:'Digestion',night:1}];
+const TIERS=[6000,8000,10000],NUMK=['biere','vin','cocktail','sj','ss','dj','ds'];
+const DEF={cap:{alcool:2,salee:1,sucree:1},std:{biere:1,vin:1,cocktail:1}};
+const FAM=[['Produits laitiers',/(\blait|crème|creme|fromage|parmesan|mozzarella|ricotta|cheddar|f[ée]ta|halloumi|beurre(?! d.arachide)|yogourt|yaourt|mascarpone|gruy[èe]re|emmental|bocconcini|cottage|babeurre|cr[èe]me sure)/],
+ ['Oignon, ail, poireau',/(oignon|\bail\b|[ée]chalote|poireau|ciboulette)/],
+ ['Blé (pâtes, pain, farine)',/(farine|\bp[âa]tes\b|spaghetti|penne|bucatini|macaroni|nouilles(?! de riz)|couscous|\bpain|tortilla|filo|chapelure|panko|orzo|lasagne|linguine|fettuccine|ramen|udon|gnocchi|pita|naan|croûte|baguette|biscuit)/],
+ ['Légumineuses',/(lentille|pois chiche|haricot|f[èe]ve|edamame|petits pois|pois cass)/],
+ ['Épicé',/(piment|sambal|harissa|sriracha|chili|\bcari\b|curry|cayenne|jalape|gochujang|chipotle|p[âa]te de cari)/],
+ ['Tomate',/tomate/],['Noix et arachides',/(\bnoix(?! de coco)|arachide|amande|pacane|cajou|pistache|noisette|pignon)/],
+ ['Œufs',/\b(œufs?|oeufs?)\b/],['Soya',/(soya|soja|tofu|tamari|miso|tempeh|edamame)/],['Chou et crucifères',/(chou|brocoli|bruxelles|kale)/],
+ ['Charcuterie',/(bacon|pancetta|chorizo|saucisse|merguez|prosciutto|jambon|salami|pepperoni|charcuterie)/],['Friture',/(frit|friture|frites|pan[ée])/]];
+const STOP=new Set(['sel','poivre','sel et poivre','eau','eau chaude','eau froide','glaçons','poivre noir','sel de mer']);
+let cfg=JSON.parse(JSON.stringify(DEF)),days={},cur,pp=0,ppUser=0,ap=90,aOut='vs',hi=-1,sel=null,REC=[],RMAP={},recAt='';
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const p2=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
@@ -194,38 +235,78 @@ const today=()=>key(new Date());
 const num=(v,lo=0,hi=1e6)=>{v=Number(v);return Number.isFinite(v)?Math.min(hi,Math.max(lo,Math.round(v*10)/10)):0};
 const nn=v=>v===''||v==null||!Number.isFinite(Number(v))?null:num(v,0,1e5);
 const fm=n=>Number(n).toLocaleString('fr-CA',{maximumFractionDigits:1});
-const f1=n=>n.toLocaleString('fr-CA',{minimumFractionDigits:1,maximumFractionDigits:1});
 const pc=x=>Math.round(x*100)+' %';
 const fd=(k,o={weekday:'short',day:'numeric',month:'short'})=>parse(k).toLocaleDateString('fr-CA',o);
 const fdn=(k,o)=>fd(k,o).replace(/\.$/,'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isK=k=>/^\d{4}-\d{2}-\d{2}$/.test(k);
 const win=(n,end=today())=>Array.from({length:n},(_,i)=>add(end,i-n+1));
+const low=s=>String(s||'').toLowerCase().normalize('NFC').trim();
 cur=today();
-function clean(o){o=o||{};const r={};for(const k of KEYS)r[k]=Math.round(num(o[k],0,99));r.pas=o.pas==null||o.pas===''?null:Math.round(num(o.pas,0,100000));return r}
-function cleanCfg(o){o=o||{};const c=JSON.parse(JSON.stringify(DEF));for(const k in c.cap)if(o.cap&&k in o.cap)c.cap[k]=nn(o.cap[k]);if('sem'in o)c.sem=nn(o.sem);for(const k in c.std)if(o.std&&o.std[k]!=null)c.std[k]=num(o.std[k],0,5);if('pasMin'in o)c.pasMin=nn(o.pasMin);if('nv'in o)c.nv=!!o.nv;if(c.cap.nuit==null)c.cap.nuit=1;return c}
-const std=r=>r?['biere','vin','cocktail'].reduce((s,k)=>s+r[k]*cfg.std[k],0):0;
-const gtot=(r,c)=>VS.filter(i=>i.c===c).reduce((s,i)=>s+r[i.k],0);
-const gover=(r,c)=>{const cp=cfg.cap[GR[c].id];return cp!=null&&gtot(r,c)>cp};
-const intr=r=>r.reveil+r.toilette;
-const bad=r=>intr(r)>cfg.cap.nuit;
-const nightOf=k=>cfg.nv?add(k,1):k;          /* nuit qui suit la journée k */
-const dayOf=k=>cfg.nv?add(k,-1):k;           /* veille de la nuit notée le jour k */
-const lastNight=()=>cfg.nv?today():add(today(),-1);
-const nlab=k=>{const a=cfg.nv?add(k,-1):k,b=cfg.nv?k:add(k,1);return 'Nuit du '+fdn(a,{weekday:'short',day:'numeric'})+' au '+fd(b,{weekday:'short',day:'numeric',month:'short'})};
+function cleanItem(o){if(!o||typeof o!=='object')return null;if(o.r&&/^rec[A-Za-z0-9]{14}$/.test(o.r))return{r:o.r,n:String(o.n||'').slice(0,120)};if(o.t&&String(o.t).trim())return{t:String(o.t).trim().slice(0,80)};return null}
+function clean(o){o=o||{};const r={};for(const k of NUMK)r[k]=Math.round(num(o[k],0,99));
+ for(const k of ['vj','vs','nr','nd'])r[k]=o[k]?1:0;r.ns=o.ns?1:0;r.h=o.h===0?0:1;r.x=o.x?1:0;
+ r.pas=o.pas==null||o.pas===''?null:Math.round(num(o.pas,0,100000));r.stress=[1,2,3].includes(+o.stress)?+o.stress:null;
+ r.repas={};for(const m of MEALS)r.repas[m.k]=Array.isArray(o.repas&&o.repas[m.k])?o.repas[m.k].map(cleanItem).filter(Boolean).slice(0,20):[];return r}
+function cleanCfg(o){o=o||{};const c=JSON.parse(JSON.stringify(DEF));for(const k in c.cap)if(o.cap&&k in o.cap)c.cap[k]=nn(o.cap[k]);for(const k in c.std)if(o.std&&o.std[k]!=null)c.std[k]=num(o.std[k],0,5);return c}
+const std=r=>r?ALC.reduce((s,a)=>s+r[a.k]*cfg.std[a.k],0):0;
+const nightKnown=r=>!!(r&&r.ns);
+
+/* ---------- recettes ---------- */
+function normIng(line){const p=String(line).split('|').map(x=>x.trim());let n=p.length>=3?p[2]:String(line);n=low(n).replace(/\(.*?\)/g,'').split(',')[0].replace(/\s+/g,' ').replace(/^[ .]+|[ .]+$/g,'');return n}
+function setRec(list,at){REC=list.filter(r=>r&&/^rec/.test(r.id)&&r.n).map(r=>({id:r.id,n:String(r.n),p:String(r.p||''),t:String(r.t||''),i:(r.i||[]).map(String)}));RMAP=Object.fromEntries(REC.map(r=>[r.id,r]));recAt=at}
+function loadRec(){let o=null;try{o=JSON.parse(localStorage.getItem('js-recettes')||'null')}catch(e){}if(o&&Array.isArray(o.list)&&o.list.length){setRec(o.list,o.at);return}
+ try{setRec(JSON.parse($('#recettes').textContent),REC_DATE+'|intégrée')}catch(e){setRec([],'')}}
+function recLabel(){if(!REC.length)return 'Aucune recette chargée.';const[d,src]=String(recAt).split('|');const dd=isK(d)?fd(d,{day:'numeric',month:'long',year:'numeric'}):'';return `${REC.length} recettes${dd?', version du '+dd:''}${src==='intégrée'?' (incluse dans le fichier)':''}.`}
+
+/* ---------- expositions (ce qui a été mangé) ---------- */
+function famOf(name){const o=[];for(const[f,re]of FAM)if(re.test(name))o.push(f);return o}
+function addItem(set,it){if(it.r){const r=RMAP[it.r],nm=r?r.n:it.n;if(nm)set.add('r:'+nm);if(r){if(r.p&&r.p!=='Aucune')set.add('p:'+r.p);for(const i of r.i){if(STOP.has(i))continue;set.add('i:'+i);for(const f of famOf(i))set.add('f:'+f)}}else if(nm)for(const f of famOf(low(nm)))set.add('f:'+f)}
+ else if(it.t){const t=low(it.t);set.add('t:'+t);for(const f of famOf(t))set.add('f:'+f)}}
+/* fenêtre : symptôme du jour = repas de jour + veille au soir; soir et nuit = toute la journée */
+function expo(D,o){const s=new Set(),r=days[D];if(o==='vj'){if(r)for(const m of ['dej','din'])for(const it of r.repas[m])addItem(s,it);const v=days[add(D,-1)];if(v)for(const it of v.repas.sou)addItem(s,it)}
+ else if(r)for(const m of MEALS)for(const it of r.repas[m.k])addItem(s,it);return s}
+const EXL={f:'famille',i:'ingrédient',r:'recette',t:'noté à la main',p:'protéine'};
+const exName=k=>k.slice(2);
+function outVal(D,o){const r=days[D];if(!r)return null;if(o==='nr'||o==='nd')return nightKnown(r)?r[o]:null;return r.h?r[o]:null}
+const cons=D=>{const r=days[D];return r&&!r.x?r:null};
+/* repas connus dans la fenêtre du symptôme : sinon le jour ne compte pas pour les aliments */
+function mealsKnown(D,o){const r=days[D];if(o==='vj'){const v=days[add(D,-1)];return !!((r&&(r.repas.dej.length||r.repas.din.length))||(v&&v.repas.sou.length))}return !!(r&&MEALS.some(m=>r.repas[m.k].length))}
+/* ---------- facteurs ---------- */
+const evDay=(D,o)=>o==='vj'?add(D,-1):D;
+const FAC=[
+ {n:'Alcool',w:'la veille au soir',h:(D,o)=>{const r=cons(evDay(D,o));return r?std(r)>0:null}},
+ {n:'2 verres standards ou plus',h:(D,o)=>{const r=cons(evDay(D,o));return r?std(r)>=2:null}},
+ {n:'Collation salée de soir',h:(D,o)=>{const r=cons(evDay(D,o));return r?r.ss>0:null}},
+ {n:'Collation sucrée de soir',h:(D,o)=>{const r=cons(evDay(D,o));return r?r.ds>0:null}},
+ {n:'Collation salée de jour',h:(D,o)=>{const r=cons(D);return r?r.sj>0:null}},
+ {n:'Collation sucrée de jour',h:(D,o)=>{const r=cons(D);return r?r.dj>0:null}},
+ {n:'Moins de 6 000 pas',h:(D,o)=>{const r=days[evDay(D,o)];return r&&r.pas!=null?r.pas<6000:null}},
+ {n:'8 000 pas et plus',h:(D,o)=>{const r=days[evDay(D,o)];return r&&r.pas!=null?r.pas>=8000:null}},
+ {n:'10 000 pas et plus',h:(D,o)=>{const r=days[evDay(D,o)];return r&&r.pas!=null?r.pas>=10000:null}},
+ {n:'Stress au travail 2 ou 3',h:(D,o)=>{const r=days[D];return r&&r.stress?r.stress>=2:null}},
+ {n:'Stress au travail 3',h:(D,o)=>{const r=days[D];return r&&r.stress?r.stress===3:null}},
+ {n:'Nuit précédente avec réveils',h:(D,o)=>{const r=days[add(D,-1)];return nightKnown(r)?r.nr===1:null}}];
+function compare(keys,o,pred){let a=[],b=[];for(const D of keys){const v=outVal(D,o);if(v==null)continue;const h=pred(D);if(h==null)continue;(h?a:b).push(v)}
+ const ra=a.length?a.reduce((x,y)=>x+y,0)/a.length:null,rb=b.length?b.reduce((x,y)=>x+y,0)/b.length:null;
+ const ok=a.length>=5&&b.length>=5,d=ok?ra-rb:0;return{na:a.length,nb:b.length,ra,rb,ok,d,sig:!ok?'few':Math.abs(d)>=.25&&Math.min(a.length,b.length)>=8?'net':Math.abs(d)>=.15?'conf':'low'}}
+function pistes(keys,o){const cnt=new Map();const per=new Map();for(const D of keys){if(outVal(D,o)==null)continue;const s=expo(D,o);per.set(D,s);for(const k of s)cnt.set(k,(cnt.get(k)||0)+1)}
+ const res=[],keysD=[...per.keys()];for(const[k,c]of cnt){if(c<5)continue;const x=compare(keysD,o,D=>mealsKnown(D,o)?per.get(D).has(k):null);if(x.ok&&x.d>=.2)res.push({k,sig8:keysD.filter(D=>per.get(D).has(k)).join(','),...x})}
+ /* un plat mangé 6 fois rend tous ses ingrédients identiques : on garde un représentant par groupe */
+ const pr={f:0,p:1,r:2,t:3,i:4},grp=new Map();for(const x of res){const g=grp.get(x.sig8);if(!g){grp.set(x.sig8,{...x,same:0})}else{g.same++;if(pr[x.k[0]]<pr[g.k[0]]){const s2=g.same;Object.assign(g,x,{same:s2})}}}
+ return [...grp.values()].sort((a,b)=>b.d-a.d||b.na-a.na).slice(0,6)}
 
 /* ---------- stockage ---------- */
-const tm={},busy={},again={},pend={};let cfgT,cfgPend=0;
-const BK='mes-nuits-copie';let storeErr=0;
+const BK='js-copie',SK='journal-sante-v1';const tm={},pend={};let cfgT,storeErr=0;
+function note(t){const n=$('#note');n.textContent=t;n.style.display=t?'block':'none'}
+function local(){try{localStorage.setItem(SK,JSON.stringify({days,cfg}));if(storeErr){storeErr=0;note('')}}catch(e){storeErr=1;note('Ce navigateur refuse d’enregistrer (navigation privée ou stockage plein). Crée une copie de sauvegarde avant de fermer la page.')}}
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(SK)||'{}');for(const k in o.days||{})if(isK(k))days[k]=clean(o.days[k]);cfg=cleanCfg(o.cfg)}catch(e){}}
 function bkInfo(){let t=0;try{t=+localStorage.getItem(BK)||0}catch(e){}const n=Object.keys(days).length;if(!n)return{txt:'Aucune donnée',bad:0,long:'Aucune saisie pour l’instant : rien à sauvegarder.'};
  if(!t)return{txt:'Aucune copie',bad:1,long:`${n} journée${n>1?'s':''} sur cet appareil, jamais sauvegardée${n>1?'s':''}.`};
- const age=Math.floor((Date.now()-t)/864e5),d=key(new Date(t));return{txt:age>7?`Copie il y a ${age} j`:'Copie : '+fdn(d,{day:'numeric',month:'short'}),bad:age>7,long:`Dernière copie le ${fd(d,{weekday:'long',day:'numeric',month:'long'})}`+(age>7?` — il y a ${age} jours.`:'.')}}
-function setSync(t,b){const s=$('#sync');if(storeErr){s.textContent='Enregistrement impossible';s.classList.add('bad');return}if(b){s.textContent=t;s.classList.add('bad');return}const i=bkInfo();s.textContent=i.txt;s.classList.toggle('bad',!!i.bad);const bt=$('#bkTxt');if(bt)bt.textContent=i.long}
-function note(t){const n=$('#note');n.textContent=t;n.style.display=t?'block':'none'}
-function local(){try{localStorage.setItem('habitudes-v1',JSON.stringify({days,cfg}));if(storeErr){storeErr=0;note('')}}catch(e){storeErr=1;note('Ce navigateur refuse d’enregistrer (navigation privée ou stockage plein). Crée une copie de sauvegarde avant de fermer la page.')}}
-function loadLocal(){try{const o=JSON.parse(localStorage.getItem('habitudes-v1')||'{}');for(const k in o.days||{})if(isK(k))days[k]=clean(o.days[k]);cfg=cleanCfg(o.cfg)}catch(e){}}
-function sched(k){pend[k]=1;clearTimeout(tm[k]);tm[k]=setTimeout(()=>save(k),300)}
+ const age=Math.floor((Date.now()-t)/864e5),d=key(new Date(t));return{txt:age>7?`Copie il y a ${age} j`:'Copie : '+fdn(d,{day:'numeric',month:'short'}),bad:age>7,long:`Dernière copie le ${fd(d,{weekday:'long',day:'numeric',month:'long'})}.`}}
+function setSync(){const s=$('#sync');if(storeErr){s.textContent='Enregistrement impossible';s.classList.add('bad');return}const i=bkInfo();s.textContent=i.txt;s.classList.toggle('bad',!!i.bad);$('#bkTxt').textContent=i.long}
 function save(k){local();pend[k]=0;setSync()}
+function sched(k){pend[k]=1;clearTimeout(tm[k]);tm[k]=setTimeout(()=>save(k),300)}
 function saveCfg(){clearTimeout(cfgT);cfgT=setTimeout(()=>{local();setSync()},300)}
 
 /* ---------- symboles ---------- */
@@ -233,166 +314,205 @@ function sym(sh,f,x,y,d,red){const c=(red?'r':'m')+f,r=d/2-(f?.75:0),sw=d<6&&f?'
  if(sh==='c')return `<circle class="${c}" cx="${x}" cy="${y}" r="${Math.max(.8,r).toFixed(2)}"${sw}/>`;
  if(sh==='p'){const w=Math.max(1.6,r*.78),h=Math.max(2,r);return `<rect class="${c}" x="${(x-w).toFixed(2)}" y="${(y-h).toFixed(2)}" width="${(2*w).toFixed(2)}" height="${(2*h).toFixed(2)}" rx="${w.toFixed(2)}"${sw}/>`}
  if(sh==='s'){const a=Math.max(1.5,r*.88);return `<rect class="${c}" x="${(x-a).toFixed(2)}" y="${(y-a).toFixed(2)}" width="${(2*a).toFixed(2)}" height="${(2*a).toFixed(2)}" rx="1.2"${sw}/>`}
- const a=Math.max(1.8,r*(sh==='t'?1.08:1.18)),P=sh==='t'?[[x,y-a],[x+a,y+a*.8],[x-a,y+a*.8]]:[[x,y-a],[x+a,y],[x,y+a],[x-a,y]];
+ const a=Math.max(1.8,r*(sh==='t'?1.08:1.18)),P=sh==='t'?[[x,y-a],[x+a,y+a*.8],[x-a,y+a*.8]]:sh==='v'?[[x-a,y-a*.7],[x+a,y-a*.7],[x,y+a]]:[[x,y-a],[x+a,y],[x,y+a],[x-a,y]];
  return `<polygon class="${c}" points="${P.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' ')}"${sw}/>`}
 const ico=(sh,f,red)=>`<svg width="12" height="12" aria-hidden="true" style="flex:none">${sym(sh,f,6,6,10,red)}</svg>`;
 
-/* ---------- analyse ---------- */
-function pairs(n){const o=[],e=lastNight();for(let i=0;i<n;i++){const k=add(e,-i),r=days[k],v=days[dayOf(k)];if(r&&v)o.push({k,r,v,p:days[add(k,-1)]})}return o}
-const FAC=[
- {n:'Alcool',h:p=>std(p.v)>0},
- {n:'2 verres standards ou plus',h:p=>std(p.v)>=2},
- {n:'Bière',h:p=>p.v.biere>0},{n:'Vin',h:p=>p.v.vin>0},{n:'Cocktail',h:p=>p.v.cocktail>0},
- {n:'Repas gras',h:p=>p.v.gras>0},
- {n:'Produits laitiers',h:p=>p.v.laitier>0},
- {n:'Collations (chips ou biscuits)',h:p=>p.v.chips+p.v.biscuits>0},
- {n:'Journée chargée (2 catégories ou plus parmi alcool, gras, collations)',s:'Journée chargée',h:p=>(std(p.v)>0)+(p.v.gras>0)+(p.v.chips+p.v.biscuits>0)>=2},
- {n:'Moins de 6 000 pas',need:p=>p.v.pas!=null,h:p=>p.v.pas<6000},
- {n:'8 000 pas et plus',need:p=>p.v.pas!=null,h:p=>p.v.pas>=8000},
- {n:'10 000 pas et plus',need:p=>p.v.pas!=null,h:p=>p.v.pas>=10000},
- {n:'Nuit précédente mauvaise',need:p=>!!p.p,h:p=>bad(p.p)},
- {n:'Veille un vendredi ou un samedi',h:p=>[5,6].includes(parse(dayOf(p.k)).getDay())}];
-function analyse(P){return FAC.map(f=>{const ok=P.filter(p=>!f.need||f.need(p)),A=ok.filter(f.h),B=ok.filter(p=>!f.h(p)),ra=A.length?A.filter(p=>bad(p.r)).length/A.length:null,rb=B.length?B.filter(p=>bad(p.r)).length/B.length:null;
- const enough=A.length>=5&&B.length>=5,d=enough?ra-rb:0,sig=!enough?'few':Math.abs(d)>=.25&&Math.min(A.length,B.length)>=8?'net':Math.abs(d)>=.15?'conf':'low';return{f,A,B,ra,rb,d,sig,enough}})
- .sort((a,b)=>(b.enough-a.enough)||(b.d-a.d))}
-function cofactors(x,res){if(!x)return '';const out=[];for(const y of res){if(y===x||!y.enough||y.f===x.f)continue;if(/Alcool|verres|Bière|Vin|Cocktail/.test(x.f.n)&&/Alcool|verres|Bière|Vin|Cocktail/.test(y.f.n))continue;if(/Journée chargée/.test(x.f.n+y.f.n))continue;
- const both=x.A.filter(p=>(!y.f.need||y.f.need(p))&&y.f.h(p)).length;if(x.A.length&&both/x.A.length>=.6)out.push(`${y.f.s||y.f.n.toLowerCase()} (${both} fois sur ${x.A.length})`)}
- return out.length?'Attention, ces veilles comptaient souvent aussi : '+out.slice(0,3).join(', ')+'. Impossible de savoir lequel joue vraiment.':''}
+/* ---------- géométrie commune ---------- */
+function defPp(){const land=innerWidth>innerHeight;return innerWidth<600?7:(land&&innerHeight<540)||(!land&&innerWidth<1100)?14:30}
+function geo(svg){const W=svg.clientWidth||svg.parentNode.clientWidth,ks=win(pp),N=ks.length,sm=W<520,pl=sm?78:110,pr=4,cw=(W-pl-pr)/N;return{W,ks,N,sm,pl,pr,cw,X:i=>pl+cw*(i+.5)}}
+function bands(g,top,H){let o='';g.ks.forEach((k,i)=>{if(i%2===0)o+=`<rect x="${(g.pl+g.cw*i).toFixed(2)}" y="${top}" width="${g.cw.toFixed(2)}" height="${H-top-18}" rx="${Math.min(6,g.cw/4).toFixed(1)}" style="fill:var(--soft);opacity:.6"/>`});return o}
+function xlabels(g,H){const wl=g.cw>=40,sp=Math.ceil((wl?36:64)/g.cw);let o='';g.ks.forEach((k,i)=>{if((g.N-1-i)%sp)return;const t=wl?fd(k,{weekday:'short',day:'numeric'}).replace('.',''):fd(k,{day:'numeric',month:'short'}).replace('.','');o+=`<text class="ax" x="${g.X(i)}" y="${H-4}" text-anchor="${i===g.N-1&&!wl?'end':'middle'}" ${i===g.N-1&&!wl?`dx="${g.cw/2}"`:''}>${esc(t)}</text>`});return o}
+const lab=(t,y)=>`<text class="axl" x="0" y="${y+4}">${esc(t)}</text>`;
+const dim=i=>hi>=0&&hi!==i?' opacity=".3"':'';
 
-
-/* ---------- graphique ---------- */
-function colSeq(r,c){const o=[],cp=cfg.cap[GR[c].id];for(const it of VS)if(it.c===c)for(let z=0;z<r[it.k];z++)o.push([it,cp!=null&&o.length>=cp]);return o}
-function defHp(){const land=innerWidth>innerHeight;return innerWidth<600?7:(land&&innerHeight<540)||(!land&&innerWidth<1100)?14:30}
-function hero(){if(!hpUser)hp=defHp();const ks=win(hp,lastNight()),ns=ks.filter(k=>days[k]),bn=ns.filter(k=>bad(days[k]));
- document.querySelectorAll('#hSeg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===hp));
- document.querySelectorAll('#thr button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===cfg.cap.nuit+1));
- $('#kN').textContent=ns.length?bn.length+' / '+ns.length:'—';$('#kT').textContent=ns.length?`mauvaises nuits · ${pc(bn.length/ns.length)}`:'mauvaises nuits';
- const L=(a)=>a.map(([sh,f,t,red])=>`<span>${ico(sh,f,red)}${t}</span>`).join('');
- $('#leg').innerHTML=L([['p',0,'Pas'],['c',0,'Bière'],['c',1,'Vin'],['c',2,'Cocktail'],['s',0,'Gras'],['s',1,'Laitiers'],['t',0,'Chips'],['t',1,'Biscuits'],['d',0,'Réveil'],['d',1,'Toilette'],['c',0,'Dépassement',true]]);
- draw()}
-function maxH(){const f=$('#fig'),top=f.getBoundingClientRect().top+scrollY,land=innerWidth>innerHeight&&innerHeight<540;
- return land?Math.max(190,innerHeight-top-12):Math.max(300,Math.min(innerHeight*.66,640))}
-function draw(){const s=$('#vns'),W=s.clientWidth;if(!W)return;const ks=win(hp),N=ks.length,sm=W<520;
- const pl=sm?24:32,pr=4,cw=(W-pl-pr)/N,sub=cw*.9/3,X=i=>pl+cw*(i+.5),SX=(i,c)=>X(i)+(c-1)*sub;
- let mu=4,md=3;ks.forEach(k=>{const r=days[k],n=days[nightOf(k)];if(r)for(let c=0;c<3;c++)mu=Math.max(mu,colSeq(r,c).length);if(n)md=Math.max(md,intr(n))});
- const rows=3+mu+md,fix=8+12+10+18,sf=d=>d+Math.max(2,.3*d);
- let d=Math.min(16,.86*sub);const mh=maxH();if(fix+rows*sf(d)>mh)d=(mh-fix)/rows/1.3;d=Math.max(2.6,Math.min(d,16,.86*sub));
- const st=sf(d),gp=st-d,lt=8,lb=lt+3*st,pt=lb+12,mid=pt+mu*st+5,H=Math.round(mid+5+md*st+18),box=$('#fig');
- if(Math.abs(box.clientHeight-H)>1){box.style.height=H+'px';return}
- const ly=j=>lb-1-d/2-j*st,uy=j=>mid-4-d/2-j*st,dy=j=>mid+4+d/2+j*st,cn=cfg.cap.nuit;let o='';
- ks.forEach((k,i)=>{if(i%2===0)o+=`<rect x="${(pl+cw*i).toFixed(2)}" y="${lt-4}" width="${cw.toFixed(2)}" height="${H-18-lt+6}" rx="${Math.min(6,cw/4).toFixed(1)}" style="fill:var(--soft);opacity:.55"/>`});
- o+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${lb+6}" y2="${lb+6}"/>`;
- if(cn<md){const y=mid+4+cn*st-gp/2;o+=`<line class="cap" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/>`}
- const lab=(t,y)=>`<text class="ax" transform="translate(9 ${y}) rotate(-90)" text-anchor="middle" style="letter-spacing:.05em;font-size:10px">${t}</text>`;
- o+=lab('PAS',(lt+lb)/2)+lab('JOUR',(pt+mid)/2)+lab('NUIT',(mid+H-18)/2);
- const na=(x,y)=>`<circle class="na" cx="${x}" cy="${y}" r="${Math.max(1.3,d*.32)}"/>`,zr=(x,y)=>`<line class="zero" x1="${x-d/2}" x2="${x+d/2}" y1="${y}" y2="${y}" style="stroke-width:1.6"/>`;
- ks.forEach((k,i)=>{const x=X(i),r=days[k],n=days[nightOf(k)];o+=`<g${vh>=0&&vh!==i?' opacity=".3"':''}>`;
-  if(!r||r.pas==null)o+=na(x,ly(0));else TIERS.forEach((t,j)=>{o+=r.pas>=t?sym('p',0,x,ly(j),d,false):sym('p',1,x,ly(j),d,j===0&&cfg.pasMin!=null&&r.pas<cfg.pasMin)});
-  if(!r)o+=na(x,uy(0));else for(let c=0;c<3;c++){const q=colSeq(r,c),sx=SX(i,c);if(!q.length)o+=zr(sx,mid-3);q.forEach(([it,red],j)=>{o+=sym(it.sh,it.f,sx,uy(j),d,red)})}
-  if(!n)o+=na(x,dy(0));else{const q=[];NS.forEach(it=>{for(let z=0;z<n[it.k];z++)q.push(it)});if(!q.length)o+=zr(x,mid+3);q.forEach((it,j)=>{o+=sym(it.sh,it.f,x,dy(j),d,j>=cn)})}
+/* ---------- visuel 1 : consommé ---------- */
+function colSeq(r,g){const it=g==='a'?ALC.map(a=>({k:a.k,sh:'c',f:a.f})):SNK.filter(s=>s.g===g).map(s=>({k:s.k,sh:g==='s'?'t':'s',f:s.f}));const cp=cfg.cap[g==='a'?'alcool':g==='s'?'salee':'sucree'];const o=[];for(const x of it)for(let z=0;z<r[x.k];z++)o.push([x,cp!=null&&o.length>=cp]);return o}
+function drawC(){const s=$('#cSvg'),g=geo(s);if(!g.W)return;const sub=g.cw*.9/3,d=Math.max(2.6,Math.min(14,.9*sub)),st=d+Math.max(2,.3*d);
+ let mu=3;g.ks.forEach(k=>{const r=cons(k);if(r)for(const c of ['a','s','d'])mu=Math.max(mu,colSeq(r,c).length)});mu=Math.min(mu,10);
+ const mr=8,mh=Math.max(7,Math.min(10,d+1)),top=6,selY=top+5,mealY=top+(sel?16:4)+mh/2,base=mealY+mh/2+10+mu*st,H=Math.round(base+24);s.setAttribute('height',H);
+ let o=bands(g,top,H);o+=lab('Repas',mealY)+lab('Consommé',base-mu*st/2);if(sel)o+=lab('Contient',selY);
+ o+=`<line class="gl" x1="${g.pl}" x2="${g.W-g.pr}" y1="${base+2}" y2="${base+2}"/>`;
+ g.ks.forEach((k,i)=>{const r=cons(k),x=g.X(i);o+=`<g${dim(i)}>`;
+  if(sel&&expoAll(k).has(sel))o+=sym('v',0,x,selY,Math.min(10,Math.max(6,d)),false);
+  MEALS.forEach((m,j)=>{const mx=x+(j-1)*Math.min(sub,mh+2);if(!r)return;const n=r.repas[m.k].length;o+=n?`<rect class="m0" x="${(mx-mh*.3).toFixed(2)}" y="${(mealY-mh/2).toFixed(2)}" width="${(mh*.6).toFixed(2)}" height="${mh}" rx="2"/>`:`<rect class="m1" x="${(mx-mh*.3+.75).toFixed(2)}" y="${(mealY-mh/2+.75).toFixed(2)}" width="${(mh*.6-1.5).toFixed(2)}" height="${mh-1.5}" rx="2" style="stroke:var(--open)"/>`});
+  if(r)['a','s','d'].forEach((c,ci)=>{const q=colSeq(r,c).slice(0,mu),sx=x+(ci-1)*sub;q.forEach(([it,red],j)=>{o+=sym(it.sh,it.f,sx,base-2-d/2-j*st,d,red)})});
   o+='</g>'});
- o+=`<line x1="${pl}" x2="${W-pr}" y1="${mid}" y2="${mid}" style="stroke:var(--ink);stroke-width:1"/>`;
- const wl=cw>=40,sp=Math.ceil((wl?36:64)/cw);ks.forEach((k,i)=>{if((N-1-i)%sp)return;const t=wl?fd(k,{weekday:'short',day:'numeric'}).replace('.',''):fd(k,{day:'numeric',month:'short'}).replace('.','');o+=`<text class="ax" x="${X(i)}" y="${H-4}" text-anchor="${i===N-1&&!wl?'end':'middle'}" ${i===N-1&&!wl?'dx="'+(cw/2)+'"':''}>${esc(t)}</text>`});
- s.innerHTML=o;s._g={pl,cw,N,ks}}
-const tip=$('#tip');
-function hover(e){const s=$('#vns'),g=s._g;if(!g)return;const b=s.getBoundingClientRect(),i=Math.floor((e.clientX-b.left-g.pl)/g.cw);if(i<0||i>=g.N){unhover();return}
- if(i!==vh){vh=i;draw()}const k=g.ks[i],r=days[k],nk=nightOf(k),n=days[nk];
- let h=`<div class="d">${esc(fd(k,{weekday:'long',day:'numeric',month:'long'}))}</div>`+(r?(r.pas!=null?`Pas : <b>${fm(r.pas)}</b><br>`:'')+(VS.filter(it=>r[it.k]).map(it=>`${it.n} : <b>${r[it.k]}</b>`).join('<br>')||'Rien d’autre'):'Non saisi');
- h+=`<div class="d" style="margin-top:6px">Nuit suivante</div>`+(n?`<b class="${bad(n)?'over':''}">${intr(n)}</b> interruption${intr(n)>1?'s':''} (${n.reveil} rév., ${n.toilette} toil.)`:nk>today()?'À venir':'Non saisie');
- tip.innerHTML=h;tip.style.display='block';const x=e.clientX-b.left,tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(b.width-tw,x-tw/2))+'px';tip.style.top='4px'}
-function unhover(){vh=-1;tip.style.display='none';draw()}
-$('#fig').addEventListener('pointermove',hover);$('#fig').addEventListener('pointerdown',hover);$('#fig').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')unhover()});
-$('#hSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hp=+b.dataset.p;hpUser=1;vh=-1;tip.style.display='none';hero()}});
-$('#thr').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cfg.cap.nuit=+b.dataset.t-1;saveCfg();refresh()}});
-const ro=new ResizeObserver(()=>draw());ro.observe($('#vns'));addEventListener('resize',()=>{if(!hpUser&&hp!==defHp())hero();else draw()});
+ o+=xlabels(g,H);s.innerHTML=o;s._g=g;
+ const n=g.ks.filter(k=>cons(k)).length,tot=g.ks.reduce((a,k)=>a+std(cons(k)),0);$('#cR').textContent=`${n}/${g.N} jours saisis · ${fm(tot)} verres standards`}
+function expoAll(D){const s=new Set(),r=days[D];if(r)for(const m of MEALS)for(const it of r.repas[m.k])addItem(s,it);return s}
 
-/* ---------- indices ---------- */
+/* ---------- visuel 2 : santé ---------- */
+function drawH(){const s=$('#hSvg'),g=geo(s);if(!g.W)return;const d=Math.max(5,Math.min(13,g.cw*.6)),rh=Math.max(26,d+12),top=6,H=Math.round(top+rh*4+30);s.setAttribute('height',H);
+ let o=bands(g,top,H);OUT.forEach((u,j)=>{const y=top+rh*j+rh/2;o+=lab(u.s,y);if(j===2)o+=`<line class="gl" x1="0" x2="${g.W-g.pr}" y1="${top+rh*2}" y2="${top+rh*2}"/>`});
+ g.ks.forEach((k,i)=>{const x=g.X(i);o+=`<g${dim(i)}>`;OUT.forEach((u,j)=>{const y=top+rh*j+rh/2,v=outVal(k,u.k);if(v==null)return;o+=v?`<circle class="r0" cx="${x}" cy="${y}" r="${d/2}"/>`:`<circle class="no" cx="${x}" cy="${y}" r="${Math.max(1.4,d*.16)}"/>`});o+='</g>'});
+ o+=xlabels(g,H);s.innerHTML=o;s._g=g;
+ const c=OUT.map(u=>g.ks.filter(k=>outVal(k,u.k)===1).length);$('#hR').textContent=`Ventre ${c[0]+c[1]} · nuits ${g.ks.filter(k=>outVal(k,'nr')===1||outVal(k,'nd')===1).length} sur ${g.N} j`}
+
+/* ---------- visuel 3 : facteurs ---------- */
+function drawF(){const s=$('#fSvg'),g=geo(s);if(!g.W)return;const d=Math.max(4,Math.min(11,g.cw*.5)),st=d+Math.max(2,.3*d),top=8,pasB=top+3*st,strB=pasB+14+3*st,H=Math.round(strB+26);s.setAttribute('height',H);
+ let o=bands(g,top-2,H)+lab('Pas',pasB-1.5*st)+lab('Stress',strB-1.5*st)+`<line class="gl" x1="${g.pl}" x2="${g.W-g.pr}" y1="${pasB+7}" y2="${pasB+7}"/>`;
+ g.ks.forEach((k,i)=>{const r=days[k],x=g.X(i);if(!r)return;o+=`<g${dim(i)}>`;
+  if(r.pas!=null)TIERS.forEach((t,j)=>{const y=pasB-1-d/2-j*st;o+=r.pas>=t?sym('p',0,x,y,d,false):sym('p',1,x,y,d,j===0&&r.pas<6000)});
+  if(r.stress)for(let j=0;j<r.stress;j++)o+=sym('c',0,x,strB-1-d/2-j*st,d,r.stress===3);
+  o+='</g>'});
+ o+=xlabels(g,H);s.innerHTML=o;s._g=g;
+ const pv=g.ks.map(k=>days[k]).filter(r=>r&&r.pas!=null),sv=g.ks.map(k=>days[k]).filter(r=>r&&r.stress);$('#fR').textContent=(pv.length?fm(Math.round(pv.reduce((a,r)=>a+r.pas,0)/pv.length))+' pas/jour':'pas non saisis')+(sv.length?` · stress moyen ${fm(sv.reduce((a,r)=>a+r.stress,0)/sv.length)}`:'')}
+
+function legends(){const L=a=>a.map(([sh,f,t,red])=>`<span>${ico(sh,f,red)}${t}</span>`).join('');
+ $('#cLeg').innerHTML=`<span><b>Repas</b><svg width="10" height="12" aria-hidden="true"><rect class="m0" x="2" y="1" width="6" height="10" rx="2"/></svg>noté</span>`+L([['c',0,'Bière'],['c',1,'Vin'],['c',2,'Cocktail'],['t',0,'Salée jour'],['t',1,'Salée soir'],['s',0,'Sucrée jour'],['s',1,'Sucrée soir'],['c',0,'Au-delà du plafond',true]])+(sel?`<span>${ico('v',0)}Contient « ${esc(exName(sel))} »</span>`:'');
+ $('#hLeg').innerHTML=`<span>${ico('c',0,true)}Oui</span><span><svg width="10" height="10" aria-hidden="true"><circle class="no" cx="5" cy="5" r="1.8"/></svg>Non</span><span>Vide = non saisi · nuit = celle qui suit la journée</span>`;
+ $('#fLeg').innerHTML=L([['p',0,'Palier atteint (6, 8, 10 k)'],['p',1,'Non atteint'],['p',1,'Sous 6 000',true],['c',0,'Niveau de stress'],['c',0,'Stress 3',true]])}
+
+/* ---------- infobulle partagée ---------- */
+function tipHtml(k){const r=days[k];let h=`<div class="d">${esc(fd(k,{weekday:'long',day:'numeric',month:'long'}))}</div>`;if(!r)return h+'Non saisi';if(r.x)return h+'Journée non saisie<br>'+(nightKnown(r)?(r.nr||r.nd?`<span class="over">Nuit : ${[r.nr?'réveils fréquents':'',r.nd?'digestion':''].filter(Boolean).join(', ')}</span>`:'Nuit sans problème'):'Nuit non saisie');
+ for(const m of MEALS){const it=r.repas[m.k];if(it.length)h+=`<div class="d">${m.n}</div>${it.map(x=>esc(x.r?(RMAP[x.r]?RMAP[x.r].n:x.n):x.t)).join(', ')}`}
+ const sn=SNK.filter(s=>r[s.k]).map(s=>`${s.n.toLowerCase()} ${r[s.k]}`),al=ALC.filter(a=>r[a.k]).map(a=>`${a.n.toLowerCase()} ${r[a.k]}`);
+ if(sn.length)h+=`<div class="d">Collations</div>${esc(sn.join(', '))}`;if(al.length)h+=`<div class="d">Alcool</div>${esc(al.join(', '))}`;
+ const sy=OUT.filter(u=>!u.night&&r[u.k]).map(u=>u.n);h+=`<div class="d">Santé</div>${!r.h?'Non saisie':sy.length?`<span class="over">${esc(sy.join(', '))}</span>`:'Pas de mal de ventre'}`;
+ h+=`<br>${nightKnown(r)?(r.nr||r.nd?`<span class="over">Nuit : ${[r.nr?'réveils fréquents':'',r.nd?'digestion':''].filter(Boolean).join(', ')}</span>`:'Nuit sans problème'):'Nuit non saisie'}`;
+ h+=`<div class="d">Facteurs</div>Pas : ${r.pas!=null?fm(r.pas):'—'} · stress : ${r.stress||'—'}`;return h}
+function hover(e){const fig=e.currentTarget,s=fig.querySelector('svg'),g=s._g;if(!g)return;const b=s.getBoundingClientRect(),i=Math.floor((e.clientX-b.left-g.pl)/g.cw);if(i<0||i>=g.N){unhover();return}
+ if(i!==hi){hi=i;drawAll()}$$('.tip').forEach(t=>t.style.display='none');const tip=fig.querySelector('.tip');tip.innerHTML=tipHtml(g.ks[i]);tip.style.display='block';const x=e.clientX-b.left,tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(b.width-tw,x-tw/2))+'px';tip.style.top='4px'}
+function unhover(){hi=-1;$$('.tip').forEach(t=>t.style.display='none');drawAll()}
+for(const id of ['#cFig','#hFig','#fFig']){const f=$(id);f.addEventListener('pointermove',hover);f.addEventListener('pointerdown',hover);f.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')unhover()})}
+function drawAll(){drawC();drawH();drawF()}
+
+/* ---------- analyse ---------- */
 const d10=r=>{const b=Math.round(r*10);return `<span class="d10">${Array.from({length:10},(_,i)=>`<i${i<b?' class="b"':''}></i>`).join('')}</span>`};
-const short=f=>(f.s||f.n).replace(/ \(.*\)/,'');
-let st8='load';
-function rank(){document.body.dataset.st=st8;$('#fab').disabled=st8==='err';if(st8!=='ok'){$('#sum').textContent=st8==='err'?'Impossible de lire tes données. Recharge la page.':'Chargement de ton journal…';$('#rank').innerHTML=`<p class="foot" style="font-size:14px;color:var(--ink2)">${st8==='err'?'Indices indisponibles tant que les données ne sont pas chargées.':'Chargement…'}</p>`;return}const P=pairs(ap),res=analyse(P),ok=res.filter(x=>x.enough),strong=ok.filter(x=>x.sig==='net'||x.sig==='conf').sort((x,y)=>(y.d>0)-(x.d>0)||Math.abs(y.d)-Math.abs(x.d)).slice(0,5);
- document.querySelectorAll('#aSeg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===ap));
- const top=strong.find(x=>x.d>0);let cf='';
- if(top){const o=[];for(const y of ok){if(y.f===top.f||/Journée chargée/.test(y.f.n+top.f.n))continue;const al=/Alcool|verres|Bière|Vin|Cocktail/;if(al.test(y.f.n)&&al.test(top.f.n))continue;if(/pas|Nuit précédente|vendredi/.test(y.f.n))continue;
-  const b=top.A.filter(p=>y.f.h(p)).length;if(b/top.A.length>=.6)o.push(`${short(y.f).toLowerCase()} (${b}/${top.A.length})`)}if(o.length)cf='Souvent avec '+o.slice(0,2).join(', ')}
- const row=x=>`<div class="ir"><span class="nm">${esc(short(x.f))}<small>${x.sig==='net'?'écart net':'à confirmer'} · ${x.A.length} nuits avec, ${x.B.length} sans${x===top&&cf?' · '+esc(cf):''}</small></span><span class="pv">${d10(x.ra)}<b class="${x.d>0?'over':''}">${pc(x.ra)}</b></span><span class="pv">${d10(x.rb)}<b>${pc(x.rb)}</b></span></div>`;
- $('#rank').innerHTML=strong.length?`<div class="ir hd"><span class="lab">La veille</span><span class="lab" style="text-align:right">Avec</span><span class="lab" style="text-align:right">Sans</span></div>`+strong.map(row).join('')
-  :`<p class="foot" style="font-size:14px;color:var(--ink2)">${P.length<20?`${P.length} nuit${P.length>1?'s':''} complète${P.length>1?'s':''} : il en faut une vingtaine pour voir des tendances.`:'Aucun facteur noté ne se démarque. La cause est peut-être ailleurs (stress, caféine, heure du coucher…).'}</p>`;
- $('#sum').innerHTML=top?`Indice principal : <b>${esc(short(top.f).toLowerCase())}</b> la veille — ${pc(top.ra)} de mauvaises nuits, contre ${pc(top.rb)} sans.`:P.length<20?'Continue de noter tes journées et tes nuits : les tendances apparaîtront après quelques semaines.':'Aucun facteur noté ne se démarque pour l’instant.'}
-$('#aSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ap=+b.dataset.n;rank()}});
+const pvc=(r,n,red)=>`<span class="pv">${r==null||n<3?'<b style="color:var(--mut)">—</b>':d10(r)+`<b class="${red?'over':''}">${pc(r)}</b>`}</span>`;
+function analysis(){const keys=win(ap),o=aOut,known=keys.filter(D=>outVal(D,o)!=null),bad=known.filter(D=>outVal(D,o)===1).length;
+ $('#aOut').innerHTML=OUT.map(u=>`<button data-o="${u.k}" aria-pressed="${u.k===o}">${u.s}</button>`).join('');$$('#aPer button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===ap));
+ if(known.length<10){$('#aBody').innerHTML=`<p class="empty">${known.length} jour${known.length>1?'s':''} saisi${known.length>1?'s':''} pour ce symptôme sur ${ap} jours. Il en faut une dizaine, avec et sans chaque facteur, pour commencer à comparer.</p>`;return null}
+ const fac=FAC.map(f=>({f,...compare(keys,o,D=>f.h(D,o))})).filter(x=>x.ok&&(x.sig==='net'||x.sig==='conf')).sort((a,b)=>(b.d>0)-(a.d>0)||Math.abs(b.d)-Math.abs(a.d)).slice(0,5);
+ const pis=pistes(keys,o);
+ const head=`<div class="ir hd"><span class="lab">Ce qui précède</span><span class="lab" style="text-align:right">Avec</span><span class="lab" style="text-align:right">Sans</span></div>`;
+ const row=(nm,x,extra='',attr='')=>`<div class="ir${attr?' btnrow':''}" ${attr}><span class="nm">${esc(nm)}<small>${x.sig==='net'?'Écart net':x.sig==='conf'?'À confirmer':'Piste'}. ${x.na} jours avec, ${x.nb} sans.${extra}</small></span>${pvc(x.ra,x.na,x.d>0)}${pvc(x.rb,x.nb,false)}</div>`;
+ let h=`<p class="hint" style="margin-top:8px">${bad} jour${bad>1?'s':''} avec ce symptôme sur ${known.length} saisis (${pc(bad/known.length)}).</p>`;
+ h+=`<div class="sub">Habitudes et facteurs</div>`+(fac.length?head+fac.map(x=>row(x.f.n,x)).join(''):`<p class="empty">Aucune habitude ne fait 15 points d’écart ou plus.</p>`);
+ h+=`<div class="sub">Aliments à surveiller</div>`+(pis.length?head+pis.map(x=>row(exName(x.k),x,` ${EXL[x.k[0]][0].toUpperCase()+EXL[x.k[0]].slice(1)}${x.same?`, mêmes jours que ${x.same} autre${x.same>1?'s':''} élément${x.same>1?'s':''}`:''}.`,`data-x="${esc(x.k)}" role="button" tabindex="0"`)).join('')+`<p class="hint">Beaucoup d’aliments sont comparés à la fois : certains écarts viennent du hasard. Touche un aliment pour l’explorer.</p>`:`<p class="empty">Aucun aliment ne fait 20 points d’écart avec au moins 5 jours avec et 5 sans.</p>`);
+ $('#aBody').innerHTML=h;return{o,fac,pis,bad,known:known.length}}
+$('#aOut').addEventListener('click',e=>{const b=e.target.closest('button');if(b){aOut=b.dataset.o;refresh()}});
+$('#aPer').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ap=+b.dataset.n;refresh()}});
+const pickX=e=>{const r=e.target.closest('[data-x]');if(r){sel=r.dataset.x;$('#xIn').value='';refresh();$('#xIn').closest('.card').scrollIntoView({behavior:'smooth',block:'start'})}};
+$('#aBody').addEventListener('click',pickX);$('#aBody').addEventListener('keydown',e=>{if(e.key==='Enter')pickX(e)});
+
+/* ---------- explorateur ---------- */
+function catalog(){const cnt=new Map();for(const D of win(ap)){for(const k of expoAll(D))cnt.set(k,(cnt.get(k)||0)+1)}for(const r of REC){const k='r:'+r.n;if(!cnt.has(k))cnt.set(k,0)}return cnt}
+function explorer(){const q=low($('#xIn').value),cnt=catalog();let list=[...cnt.entries()];
+ if(q)list=list.filter(([k])=>low(exName(k)).includes(q));else list=list.filter(([,c])=>c>0);
+ const ord={f:0,p:1,i:2,t:3,r:4};list.sort((a,b)=>(q?0:(ord[a[0][0]]-ord[b[0][0]]))||b[1]-a[1]||exName(a[0]).localeCompare(exName(b[0]),'fr'));
+ $('#xR').textContent=`Sur ${ap} jours`;
+ const chips=(sel?[[sel,cnt.get(sel)||0]]:[]).concat(list.filter(([k])=>k!==sel).slice(0,q?12:10));
+ $('#xSug').innerHTML=chips.length?chips.map(([k,c])=>`<button class="chip${k===sel?' on':''}" data-k="${esc(k)}" aria-pressed="${k===sel}">${esc(exName(k))}<small>${EXL[k[0]]} · ${c} j</small></button>`).join(''):`<p class="empty" style="margin:0">${q?'Aucun aliment ne correspond. Il apparaîtra ici une fois noté dans un repas.':'Note tes repas pour voir ici les aliments et les familles d’aliments.'}</p>`;
+ if(!sel){$('#xBody').innerHTML=`<p class="hint">Choisis un aliment, un ingrédient, une recette ou une famille (ex. « Produits laitiers ») pour voir si tes symptômes sont plus fréquents les jours où tu en as mangé. Les ingrédients viennent de tes recettes Airtable.</p>`;return}
+ const keys=win(ap),rows=OUT.map(u=>({u,...compare(keys,u.k,D=>mealsKnown(D,u.k)?expo(D,u.k).has(sel):null)}));
+ $('#xBody').innerHTML=`<div class="ir hd"><span class="lab">Symptôme</span><span class="lab" style="text-align:right">Avec</span><span class="lab" style="text-align:right">Sans</span></div>`+rows.map(x=>`<div class="ir"><span class="nm">${x.u.n}<small>${x.na} jours avec, ${x.nb} sans${x.ok?(x.sig==='net'?'. Écart net':x.sig==='conf'?'. À confirmer':'. Peu d’écart'):'. Trop peu de jours pour comparer'}</small></span>${pvc(x.ra,x.na,x.ok&&x.d>=.15)}${pvc(x.rb,x.nb,false)}</div>`).join('')+
+  `<p class="hint">Mal de ventre le jour : repas du déjeuner et du dîner, plus le souper de la veille. Soir et nuit : tous les repas de la journée. Le « contient » s’affiche aussi dans le premier graphique.</p>`}
+$('#xIn').addEventListener('input',()=>explorer());
+$('#xSug').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;sel=sel===b.dataset.k?null:b.dataset.k;$('#xIn').value='';refresh()});
+
+/* ---------- sommaire ---------- */
+function summary(){let best=null;for(const u of OUT){const keys=win(90);const known=keys.filter(D=>outVal(D,u.k)!=null);if(known.length<10)continue;for(const f of FAC){const x=compare(keys,u.k,D=>f.h(D,u.k));if(x.ok&&x.d>=.2&&(!best||x.d>best.x.d))best={u,nm:f.n.toLowerCase(),x}}for(const p of pistes(keys,u.k))if(!best||p.d>best.x.d)best={u,nm:'« '+exName(p.k)+' »',x:p}}
+ const ks=win(pp),vb=ks.filter(k=>outVal(k,'vj')===1||outVal(k,'vs')===1).length,nb=ks.filter(k=>outVal(k,'nr')===1||outVal(k,'nd')===1).length,n=ks.filter(k=>days[k]).length;
+ $('#sum').innerHTML=best?`Piste principale sur 90 jours : <b>${esc(best.u.n)}</b> dans ${pc(best.x.ra)} des cas après <b>${esc(best.nm)}</b>, contre ${pc(best.x.rb)} sinon.`:n?`Sur ${pp} jours : ${vb} jour${vb>1?'s':''} avec mal de ventre et ${nb} nuit${nb>1?'s':''} difficile${nb>1?'s':''}. Les pistes apparaîtront après quelques semaines de saisie.`:'Note tes repas, tes collations et tes symptômes : les liens apparaîtront après quelques semaines.'}
 
 /* ---------- saisie ---------- */
 const sheet=$('#sheet');
-function openS(k){cur=k||today();buildForm();sheet.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('#close').focus(),0)}
-function closeS(){sheet.classList.remove('on');document.body.style.overflow='';$('#fab').focus()}
+function openS(k){cur=k||today();buildForm();sheet.classList.add('on');document.body.style.overflow='hidden';$('#panel').scrollTop=0;setTimeout(()=>$('#close').focus(),0)}
+function closeS(){sheet.classList.remove('on');document.body.style.overflow='';clrReset();$('#fab').focus()}
 $('#fab').onclick=()=>openS();$('#close').onclick=closeS;$('#bd').onclick=closeS;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))closeS()});
-const stepper=it=>`<div class="row"><span class="nm">${ico(it.sh,it.f)}${it.n}</span><div class="step"><button data-k="${it.k}" data-d="-1" aria-label="Retirer : ${it.n}">−</button><output id="o-${it.k}">0</output><button class="p" data-k="${it.k}" data-d="1" aria-label="Ajouter : ${it.n}">+</button></div></div>`;
-function buildForm(){$('#sform').innerHTML=`<div class="sc"><div class="t"><span class="lab">Nuit</span><span id="nl"></span></div>${NS.map(stepper).join('')}</div>
- <div class="sc"><div class="t"><span class="lab">Journée</span><span>ce qui précède la nuit suivante</span></div>${GR.map((g,c)=>`<div class="lab gh">${g.n}</div>${VS.filter(i=>i.c===c).map(stepper).join('')}`).join('')}
- <div class="lab gh">Pas</div><div class="pin"><input id="pasIn" type="number" inputmode="numeric" min="0" max="100000" placeholder="0" aria-label="Nombre de pas"><div class="tiers">${TIERS.map(t=>`<button class="tier" data-tier="${t}" aria-pressed="false"><i></i>${t/1000} k+</button>`).join('')}</div></div></div>`;upd()}
-function upd(){if(!sheet.classList.contains('on')&&!$('#o-reveil'))return;const r=days[cur],t=today();
+const stepper=(k,n,icon)=>`<div class="row"><span class="nm">${icon}${n}</span><div class="step"><button data-k="${k}" data-d="-1" aria-label="Retirer : ${n}">−</button><output id="o-${k}">0</output><button class="p" data-k="${k}" data-d="1" aria-label="Ajouter : ${n}">+</button></div></div>`;
+function buildForm(){const y=add(cur,-1);
+ $('#sform').innerHTML=`<div class="sc"><div class="t"><span class="lab">Nuit dernière</span><span id="nl"></span></div><div class="tg">
+  <button class="tgl" data-ni="nr" aria-pressed="false"><i></i>Réveils fréquents</button><button class="tgl" data-ni="nd" aria-pressed="false"><i></i>Problème de digestion</button><button class="tgl ok" data-ni="ok" aria-pressed="false"><i></i>Nuit sans problème</button></div></div>
+ <div class="sc"><div class="t"><span class="lab">Repas</span><span>recette ou aliment</span></div>${MEALS.map(m=>`<div class="meal"><b>${m.n}</b><div class="items" id="it-${m.k}"></div><div class="add"><input data-m="${m.k}" type="text" enterkeyhint="done" placeholder="Ajouter au ${m.n.toLowerCase()}…" aria-label="Ajouter au ${m.n.toLowerCase()}" autocomplete="off"><button class="btn sm" data-addm="${m.k}">Ajouter</button></div><div class="ac" id="ac-${m.k}"></div></div>`).join('')}</div>
+ <div class="sc"><div class="t"><span class="lab">Collations</span></div><div class="g2">${SNK.map(s=>stepper(s.k,s.n,ico(s.g==='s'?'t':'s',s.f))).join('')}</div></div>
+ <div class="sc"><div class="t"><span class="lab">Alcool</span></div>${ALC.map(a=>stepper(a.k,a.n,ico('c',a.f))).join('')}</div>
+ <div class="sc"><div class="t"><span class="lab">Santé de la journée</span></div><div class="tg"><button class="tgl" data-h="vj" aria-pressed="false"><i></i>Mal de ventre le jour</button><button class="tgl" data-h="vs" aria-pressed="false"><i></i>Mal de ventre le soir</button></div></div>
+ <div class="sc"><div class="t"><span class="lab">Facteurs</span></div><div class="lab" style="margin:4px 0 6px">Pas</div><div class="pin"><input id="pasIn" type="number" inputmode="numeric" min="0" max="100000" placeholder="0" aria-label="Nombre de pas">${TIERS.map(t=>`<button class="tier" data-tier="${t}" aria-pressed="false">${t/1000} k+</button>`).join('')}</div>
+ <div class="lab" style="margin:14px 0 6px">Stress au travail</div><div class="seg" id="stSeg" role="group" aria-label="Stress au travail"><button data-st="1">1 · faible</button><button data-st="2">2 · moyen</button><button data-st="3">3 · élevé</button></div></div>`;upd()}
+const itemName=x=>x.r?(RMAP[x.r]?RMAP[x.r].n:x.n):x.t;
+function upd(){if(!$('#o-biere'))return;const r=days[cur],y=days[add(cur,-1)],t=today();
  $('#dTxt').textContent=fd(cur,{weekday:'long',day:'numeric',month:'long'});$('#dRel').textContent=cur===t?'Aujourd’hui':cur===add(t,-1)?'Hier':fd(cur,{year:'numeric'});
- $('#dPick').value=cur;$('#dPick').max=t;$('#next').disabled=cur>=t;$('#nl').textContent=nlab(cur);
- for(const k of KEYS)$('#o-'+k).textContent=r?r[k]:0;
- const pi=$('#pasIn');if(document.activeElement!==pi)pi.value=r&&r.pas!=null?r.pas:'';const pv=r&&r.pas!=null?r.pas:-1;document.querySelectorAll('.tier').forEach(b=>b.setAttribute('aria-pressed',pv>=+b.dataset.tier));
- const ds=$('#dState');ds.className='tag'+(r?'':' warn');ds.innerHTML=r?'<i></i>Journée saisie':'<i></i>Journée non saisie';$('#markDay').style.display=r?'none':'';$('#clearDay').style.display=r?'':'none'}
+ $('#dPick').value=cur;$('#dPick').max=t;$('#next').disabled=cur>=t;$('#nl').textContent='du '+fdn(add(cur,-1),{weekday:'short',day:'numeric'})+' au '+fdn(cur,{weekday:'short',day:'numeric'});
+ for(const k of NUMK)$('#o-'+k).textContent=r?r[k]:0;
+ $$('#sform [data-ni]').forEach(b=>{const n=b.dataset.ni;b.setAttribute('aria-pressed',n==='ok'?String(!!(y&&y.ns&&!y.nr&&!y.nd)):String(!!(y&&y.ns&&y[n])))});
+ $$('[data-h]').forEach(b=>b.setAttribute('aria-pressed',String(!!(r&&r[b.dataset.h]))));
+ for(const m of MEALS)$('#it-'+m.k).innerHTML=(r?r.repas[m.k]:[]).map((x,i)=>`<span class="it">${esc(itemName(x))}${x.r?'<small>recette</small>':''}<button data-rm="${m.k}:${i}" aria-label="Retirer ${esc(itemName(x))}">×</button></span>`).join('');
+ const pi=$('#pasIn');if(document.activeElement!==pi)pi.value=r&&r.pas!=null?r.pas:'';const pv=r&&r.pas!=null?r.pas:-1;$$('.tier').forEach(b=>b.setAttribute('aria-pressed',pv>=+b.dataset.tier));
+ $$('#stSeg button').forEach(b=>b.setAttribute('aria-pressed',String(!!(r&&r.stress===+b.dataset.st))));
+ const rs=r&&!r.x;const ds=$('#dState');ds.className='tag'+(rs?'':' warn');ds.innerHTML=rs?'<i></i>Journée saisie':'<i></i>Journée non saisie';$('#markDay').style.display=rs?'none':'';$('#clearDay').style.display=r?'':'none'}
 const touch=k=>days[k]||(days[k]=clean({}));
-$('#sform').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.k){const r=touch(cur);r[b.dataset.k]=Math.max(0,Math.min(99,r[b.dataset.k]+ +b.dataset.d))}
- else if(b.dataset.tier){const r=touch(cur),t=+b.dataset.tier;r.pas=(r.pas!=null&&r.pas>=t)?(TIERS[TIERS.indexOf(t)-1]||null):t}else return;sched(cur);upd();refresh()});
-$('#sform').addEventListener('input',e=>{if(e.target.id!=='pasIn')return;const r=touch(cur),v=e.target.value;r.pas=v===''?null:Math.round(num(v,0,100000));sched(cur);upd();refresh()});
-$('#prev').onclick=()=>{cur=add(cur,-1);upd()};$('#next').onclick=()=>{if(cur<today()){cur=add(cur,1);upd()}};
-$('#dPick').onchange=e=>{if(isK(e.target.value)&&e.target.value<=today()){cur=e.target.value;upd()}};
-$('#markDay').onclick=()=>{touch(cur);sched(cur);upd();refresh()};let clr=0,clrT;const clrReset=()=>{clr=0;clearTimeout(clrT);$('#clearDay').textContent='Effacer la journée'};
+function knownFoods(){const s=new Map();for(const k in days)for(const m of MEALS)for(const x of days[k].repas[m.k])if(x.t){const l=low(x.t);s.set(l,x.t)}return[...s.values()]}
+function suggest(m){const inp=$(`input[data-m="${m}"]`),q=low(inp.value),box=$('#ac-'+m);if(!q){box.innerHTML='';return}
+ const rec=REC.filter(r=>low(r.n).includes(q)).slice(0,5).map(r=>`<button class="chip" data-pick="${m}" data-r="${r.id}">${esc(r.n)}<small>recette</small></button>`);
+ const man=knownFoods().filter(t=>low(t).includes(q)&&low(t)!==q).slice(0,4).map(t=>`<button class="chip" data-pick="${m}" data-t="${esc(t)}">${esc(t)}<small>déjà noté</small></button>`);
+ box.innerHTML=rec.concat(man).join('')+`<button class="chip" data-pick="${m}" data-t="${esc(inp.value.trim())}">Ajouter « ${esc(inp.value.trim())} »</button>`}
+function addTo(m,item){const it=cleanItem(item);if(!it)return;const r=touch(cur);r.x=0;r.h=1;r.repas[m].push(it);const inp=$(`input[data-m="${m}"]`);if(inp){inp.value='';$('#ac-'+m).innerHTML=''}sched(cur);upd();refresh()}
+$('#sform').addEventListener('input',e=>{if(e.target.dataset.m){suggest(e.target.dataset.m);return}if(e.target.id!=='pasIn')return;const r=touch(cur),v=e.target.value;r.x=0;r.h=1;r.pas=v===''?null:Math.round(num(v,0,100000));sched(cur);upd();refresh()});
+$('#sform').addEventListener('keydown',e=>{const m=e.target.dataset&&e.target.dataset.m;if(m&&e.key==='Enter'){e.preventDefault();const f=$('#ac-'+m+' [data-pick]');if(f)f.click();}});
+$('#sform').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=()=>{const x=touch(cur);x.x=0;x.h=1;return x};
+ if(b.dataset.k){const x=r();x[b.dataset.k]=Math.max(0,Math.min(99,x[b.dataset.k]+ +b.dataset.d))}
+ else if(b.dataset.ni){const yk=add(cur,-1);if(!days[yk])days[yk]=clean({x:1,h:0});const y=days[yk],n=b.dataset.ni;if(n==='ok'){const on=y.ns&&!y.nr&&!y.nd;y.ns=on?0:1;y.nr=0;y.nd=0}else{y[n]=y[n]?0:1;y.ns=1}sched(add(cur,-1))}
+ else if(b.dataset.h){const x=r();x[b.dataset.h]=x[b.dataset.h]?0:1}
+ else if(b.dataset.tier){const x=r(),t=+b.dataset.tier;x.pas=(x.pas!=null&&x.pas>=t)?(TIERS[TIERS.indexOf(t)-1]||null):t}
+ else if(b.dataset.st){const x=r(),v=+b.dataset.st;x.stress=x.stress===v?null:v}
+ else if(b.dataset.rm){const[m,i]=b.dataset.rm.split(':');const x=r();x.repas[m].splice(+i,1)}
+ else if(b.dataset.addm){const m=b.dataset.addm,v=$(`input[data-m="${m}"]`).value.trim();if(!v)return;const ex=REC.find(rr=>low(rr.n)===low(v));addTo(m,ex?{r:ex.id,n:ex.n}:{t:v});return}
+ else if(b.dataset.pick){const m=b.dataset.pick;if(b.dataset.r){const rr=RMAP[b.dataset.r];addTo(m,{r:rr.id,n:rr.n})}else if(b.dataset.t)addTo(m,{t:b.dataset.t});return}
+ else return;sched(cur);upd();refresh()});
+$('#prev').onclick=()=>{cur=add(cur,-1);clrReset();buildForm()};$('#next').onclick=()=>{if(cur<today()){cur=add(cur,1);clrReset();buildForm()}};
+$('#dPick').onchange=e=>{if(isK(e.target.value)&&e.target.value<=today()){cur=e.target.value;buildForm()}};
+$('#markDay').onclick=()=>{const x=touch(cur);x.x=0;x.h=1;sched(cur);upd();refresh()};
+let clr=0,clrT;function clrReset(){clr=0;clearTimeout(clrT);$('#clearDay').textContent='Effacer la journée'}
 $('#clearDay').onclick=()=>{if(!clr){clr=1;$('#clearDay').textContent='Toucher encore pour effacer';clrT=setTimeout(clrReset,4000);return}clrReset();delete days[cur];sched(cur);upd();refresh()};
-$('#prev').addEventListener('click',clrReset);$('#next').addEventListener('click',clrReset);$('#close').addEventListener('click',clrReset);
 
 /* ---------- réglages ---------- */
 const fld=(id,l,sm,v,st)=>`<div class="fld"><label for="${id}">${l}<small>${sm}</small></label><input id="${id}" type="number" inputmode="decimal" min="0" step="${st||1}" value="${v==null?'':v}"></div>`;
 function fillCfg(){const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.closest('#reg'))return;
- $('#fCaps').innerHTML=GR.map(g=>fld('cap-'+g.id,g.n,'au plus, '+g.u+' par jour · vide = aucun',cfg.cap[g.id])).join('');
- $('#fStd').innerHTML=VS.slice(0,3).map(it=>fld('std-'+it.k,it.n,'verres standards par unité',cfg.std[it.k],.5)).join('');
- document.querySelectorAll('#nvSeg button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.nv==='1')===!!cfg.nv))}
-$('#reg').addEventListener('input',e=>{const t=e.target,id=t.id;if(!id||t.tagName!=='INPUT')return;
+ $('#fCaps').innerHTML=fld('cap-alcool','Alcool','au plus, unités par jour · vide = aucun',cfg.cap.alcool)+fld('cap-salee','Collations salées','au plus, par jour',cfg.cap.salee)+fld('cap-sucree','Collations sucrées','au plus, par jour',cfg.cap.sucree);
+ $('#fStd').innerHTML=ALC.map(a=>fld('std-'+a.k,a.n,'verres standards par unité',cfg.std[a.k],.5)).join('');
+ $('#recTxt').textContent=recLabel();try{$('#pat').value=localStorage.getItem('js-pat')||''}catch(e){}}
+$('#reg').addEventListener('input',e=>{const t=e.target,id=t.id;if(id==='pat'){try{localStorage.setItem('js-pat',t.value.trim())}catch(err){}return}if(!id||t.tagName!=='INPUT'||t.type!=='number')return;
  if(id.startsWith('cap-'))cfg.cap[id.slice(4)]=nn(t.value);else if(id.startsWith('std-'))cfg.std[id.slice(4)]=t.value===''?1:num(t.value,0,5);else return;saveCfg();refresh()});
-$('#nvSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cfg.nv=b.dataset.nv==='1';saveCfg();fillCfg();refresh();upd()}});
-const fine=matchMedia('(pointer:coarse)').matches;
-function ioMsg(t){$('#ioMsg').textContent=t}
-$('#exp').onclick=async()=>{const name='mes-nuits-'+today()+'.json',txt=JSON.stringify({app:'mes-nuits',version:1,exportedAt:new Date().toISOString(),cfg,days},null,1),blob=new Blob([txt],{type:'application/json'});
+$('#recLoad').onclick=async()=>{const tok=$('#pat').value.trim(),msg=t=>$('#recMsg').textContent=t;if(!tok){msg('Colle d’abord ton jeton d’accès Airtable.');return}
+ const b=$('#recLoad');b.disabled=true;msg('Chargement…');const out=[];let off='';
+ try{do{const u=new URL(`https://api.airtable.com/v0/${AT.base}/${AT.table}`);['Recette','Protéine principale','Type de repas','Ingrédients'].forEach(f=>u.searchParams.append('fields[]',f));u.searchParams.set('pageSize','100');if(off)u.searchParams.set('offset',off);
+   const res=await fetch(u,{headers:{Authorization:'Bearer '+tok}});if(res.status===401||res.status===403){msg('Airtable refuse ce jeton. Vérifie qu’il donne accès en lecture à la base Recettes_Repas.');return}if(!res.ok){msg(`Airtable a répondu ${res.status}. Réessaie plus tard.`);return}
+   const j=await res.json();for(const rec of j.records||[]){const f=rec.fields||{};const ing=[];for(const l of String(f['Ingrédients']||'').split('\n')){if(!l.trim())continue;const n=normIng(l);if(n&&!ing.includes(n))ing.push(n)}out.push({id:rec.id,n:f['Recette']||'',p:f['Protéine principale']||'',t:f['Type de repas']||'',i:ing})}off=j.offset||''}while(off);
+  if(!out.length){msg('Aucune recette reçue : la table est vide ou le jeton n’y a pas accès.');return}
+  out.sort((a,b)=>a.n.localeCompare(b.n,'fr'));const at=today()+'|airtable';setRec(out,at);try{localStorage.setItem('js-recettes',JSON.stringify({at,list:out}))}catch(e){}msg(`${out.length} recettes chargées.`);fillCfg();refresh()}
+ catch(e){msg('Airtable n’a pas répondu (réseau ou blocage du navigateur). Les recettes déjà chargées restent utilisables.')}finally{b.disabled=false}};
+
+/* ---------- copies ---------- */
+const coarse=matchMedia('(pointer:coarse)').matches;const ioMsg=t=>$('#ioMsg').textContent=t;
+$('#exp').onclick=async()=>{const name='journal-sante-'+today()+'.json',txt=JSON.stringify({app:'journal-sante',version:1,exportedAt:new Date().toISOString(),cfg,days},null,1),blob=new Blob([txt],{type:'application/json'});
  const done=()=>{try{localStorage.setItem(BK,String(Date.now()))}catch(e){}setSync();ioMsg(`Copie créée : ${name}. Range-la dans iCloud Drive.`)};
  const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);done()};
  let file=null;try{file=new File([blob],name,{type:'application/json'})}catch(e){}
- if(fine&&file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});done()}catch(e){if(e&&e.name==='AbortError')ioMsg('Copie annulée.');else dl()}}else dl()};
-let incoming=null;
-$('#load').onclick=()=>{$('#file').value='';$('#file').click()};
-$('#file').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(err){ioMsg('Ce fichier n’est pas lisible : choisis un fichier .json créé par Mes nuits.');return}
- const src=o&&o.days&&typeof o.days==='object'?o.days:null,ks=src?Object.keys(src).filter(isK).sort():[];
- if(!ks.length){ioMsg('Ce fichier ne contient aucune journée de Mes nuits.');return}
- incoming={days:Object.fromEntries(ks.map(k=>[k,clean(src[k])])),cfg:o.cfg?cleanCfg(o.cfg):null};const here=Object.keys(days).length,when=o.exportedAt&&!isNaN(Date.parse(o.exportedAt))?' du '+fd(key(new Date(o.exportedAt)),{day:'numeric',month:'long'}):'';
- $('#pvTxt').textContent=`Copie${when} : ${ks.length} journée${ks.length>1?'s':''}, du ${fdn(ks[0],{day:'numeric',month:'short',year:'numeric'})} au ${fdn(ks.at(-1),{day:'numeric',month:'short',year:'numeric'})}. Cet appareil en contient ${here}. Fusionner garde tout et prend la version de la copie pour les dates en double.`;
+ if(coarse&&file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});done()}catch(e){if(e&&e.name==='AbortError')ioMsg('Copie annulée.');else dl()}}else dl()};
+/* ancien format « Mes nuits » : la nuit notée le jour J est celle qui précède J; ici, elle est rangée sur la veille */
+function fromMesNuits(src){const o={};for(const k of Object.keys(src).filter(isK)){const r=src[k]||{};const d=o[k]||(o[k]={});d.h=0;d.x=0;d.biere=r.biere;d.vin=r.vin;d.cocktail=r.cocktail;d.sj=r.chips;d.dj=r.biscuits;d.pas=r.pas;
+  if((r.reveil||0)+(r.toilette||0)>0||r.reveil===0){const y=add(k,-1),p=o[y]||(o[y]={h:0,x:1});p.ns=1;p.nr=(r.reveil||0)+(r.toilette||0)>=2?1:0}}return o}
+let incoming=null;$('#load').onclick=()=>{$('#file').value='';$('#file').click()};
+$('#file').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(err){ioMsg('Ce fichier n’est pas lisible : choisis un fichier .json créé par le Journal santé ou Mes nuits.');return}
+ let src=o&&o.days&&typeof o.days==='object'?o.days:null,old=!!(o&&o.app==='mes-nuits')||(src&&Object.values(src).some(v=>v&&('reveil'in v||'chips'in v)));if(src&&old)src=fromMesNuits(src);
+ const ks=src?Object.keys(src).filter(isK).sort():[];if(!ks.length){ioMsg('Ce fichier ne contient aucune journée.');return}
+ incoming={days:Object.fromEntries(ks.map(k=>[k,clean(src[k])])),cfg:o.cfg&&!old?cleanCfg(o.cfg):null};
+ $('#pvTxt').textContent=`${old?'Copie de « Mes nuits »':'Copie'} : ${ks.length} journées, du ${fdn(ks[0],{day:'numeric',month:'short',year:'numeric'})} au ${fdn(ks.at(-1),{day:'numeric',month:'short',year:'numeric'})}. Cet appareil en contient ${Object.keys(days).length}.${old?' Chips et biscuits deviennent des collations de jour; repas gras et produits laitiers ne sont pas repris; 2 interruptions ou plus = nuit avec réveils fréquents.':''} Fusionner garde tout et prend la copie pour les dates en double.`;
  $('#pv').hidden=false;ioMsg('')};
-function apply(rep){if(!incoming)return;if(rep)days={};Object.assign(days,incoming.days);if(incoming.cfg)cfg=incoming.cfg;const n=Object.keys(incoming.days).length;incoming=null;$('#pv').hidden=true;local();fillCfg();refresh();setSync();ioMsg(`${n} journée${n>1?'s':''} chargée${n>1?'s':''}${rep?' (données remplacées)':''}.`)}
+function apply(rep){if(!incoming)return;if(rep)days={};Object.assign(days,incoming.days);if(incoming.cfg)cfg=incoming.cfg;const n=Object.keys(incoming.days).length;incoming=null;$('#pv').hidden=true;local();fillCfg();refresh();ioMsg(`${n} journée${n>1?'s':''} chargée${n>1?'s':''}${rep?' (données remplacées)':''}.`)}
 $('#merge').onclick=()=>apply(false);$('#repl').onclick=()=>apply(true);$('#cancel').onclick=()=>{incoming=null;$('#pv').hidden=true;ioMsg('Chargement annulé.')};
 $('#sync').onclick=()=>{const r=$('#reg');r.open=true;r.scrollIntoView({behavior:'smooth',block:'start'})};
 
-
-/* ---------- habitudes suivies ---------- */
-const HAB=[
- ...VS.map(it=>({n:it.n,c:GR[it.c].n,v:r=>r[it.k],red:r=>gover(r,it.c)})),
- {n:'Pas',c:'Activité',u:2000,v:r=>r.pas,red:r=>r.pas!=null&&cfg.pasMin!=null&&r.pas<cfg.pasMin,f:t=>fm(Math.round(t/1000))+' k'},
- ...NS.map(it=>({n:it.n,c:'Nuit suivante',night:1,v:r=>r[it.k],red:r=>bad(r)}))];
-function mini(vals){const sm=innerWidth<480,lg=innerWidth>=900,cw=sm?8:lg?13:10,dd=sm?4:lg?6:5,st=sm?6:lg?8:7,mr=Math.max(1,Math.min(6,Math.max(0,...vals.map(v=>v[0]||0)))),H=mr*st+2,W=vals.length*cw;let o='';
- vals.forEach(([v,red],i)=>{const x=i*cw+cw/2;if(v==null){o+=`<circle class="na" cx="${x}" cy="${H-dd/2-1}" r="1.6"/>`;return}
-  if(!v){o+=`<circle cx="${x}" cy="${H-dd/2-1}" r="1.5" style="fill:var(--closed)"/>`;return}
-  for(let j=0;j<Math.min(v,6);j++)o+=`<circle class="${red?'r0':'m0'}" cx="${x}" cy="${H-dd/2-1-j*st}" r="${dd/2}"/>`});
- return `<svg width="${W}" height="${H}" aria-hidden="true"><rect x="${7*cw-1}" y="0" width="${7*cw+1}" height="${H}" rx="3" style="fill:var(--soft)"/>${o}</svg>`}
-function habits(){const ks=win(14);
- $('#habits').innerHTML=HAB.map(h=>{let t=0,t7=0,any=0,a7=0;const vals=ks.map((k,i)=>{const r=h.night?days[nightOf(k)]:days[k];if(!r)return[null];const v=h.v(r);if(v==null)return[null];any=1;t+=v;if(i>=7){a7=1;t7+=v}return[h.u?Math.ceil(v/h.u):v,h.red(r)]});
-  return `<div class="hh r"><span class="nm">${h.n}<small>${h.c}</small></span>${mini(vals)}<span class="t">${a7?(h.f?h.f(t7):t7):'—'}</span><span class="t m">${any?(h.f?h.f(t):t):'—'}</span></div>`}).join('')}
-function refresh(){hero();habits();rank();upd()}
-fillCfg();refresh();
-st8='ok';loadLocal();fillCfg();refresh();setSync();
+/* ---------- démarrage ---------- */
+$('#pSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pp=+b.dataset.p;ppUser=1;hi=-1;refresh()}});
+function refresh(){if(!ppUser)pp=defPp();$$('#pSeg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===pp));legends();drawAll();summary();analysis();explorer();setSync();upd()}
+const ro=new ResizeObserver(()=>drawAll());ro.observe($('#cFig'));
+addEventListener('resize',()=>{if(!ppUser&&pp!==defPp())refresh()});
+loadRec();loadLocal();fillCfg();refresh();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 addEventListener('pagehide',()=>{for(const k in tm)if(pend[k]){clearTimeout(tm[k]);save(k)}});
 }
