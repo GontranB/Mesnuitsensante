@@ -2,16 +2,15 @@
 <html lang="fr-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Journal santé</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Journal santé">
-<meta name="theme-color" content="#E9EAEC">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<script>try{const t=localStorage.getItem('js-theme')||'auto';document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}catch(e){}</script>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Charte « Tableau bord Lean » : encre sur gris pâle, cartes blanches, un seul accent rouge = problème ou dépassement.
    Trois visuels alignés jour par jour : ce que j'ai consommé, ma santé, ce qui atténue ou aggrave.
@@ -46,8 +45,6 @@ button,input{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<div class="wrap">
-
 <style>
 .top{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;margin:2px 0 12px}
 .top h1{font-size:clamp(22px,4vw,28px);font-weight:600;letter-spacing:-.02em;margin:0}
@@ -59,33 +56,8 @@ button,input{font:inherit;color:inherit}
 .leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);font-weight:600;margin:2px 0 8px}.leg span{display:inline-flex;align-items:center;gap:5px}.leg b{color:var(--ink2);font-weight:700}
 .tip{position:absolute;pointer-events:none;background:var(--card);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:9px 11px;font-size:13px;display:none;width:max-content;max-width:min(300px,92%);z-index:3}
 .tip .d{font-size:12px;color:var(--mut);margin:4px 0 1px}.tip .d:first-child{margin-top:0}
-</style>
-<header class="top">
-  <h1>Journal santé</h1>
-  <button type="button" class="sync" id="sync" aria-live="polite"></button>
-  <button class="btn sm" id="fab"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Saisir</button>
-  <p id="sum"></p>
-</header>
-<div class="note" id="note"></div>
-<div class="bar"><span class="lab">Période affichée</span><div class="seg" id="pSeg" role="group" aria-label="Période des graphiques"><button data-p="7">7 j</button><button data-p="14">14 j</button><button data-p="30">30 j</button></div></div>
 
-<div class="card">
-  <div class="ch"><h2>Ce que j’ai consommé</h2><span class="r" id="cR"></span></div>
-  <div class="leg" id="cLeg"></div>
-  <div class="fig" id="cFig"><svg id="cSvg" role="img" aria-label="Repas, collations et alcool par jour"></svg><div class="tip"></div></div>
-</div>
-<div class="card">
-  <div class="ch"><h2>Ma santé</h2><span class="r" id="hR"></span></div>
-  <div class="leg" id="hLeg"></div>
-  <div class="fig" id="hFig"><svg id="hSvg" role="img" aria-label="Symptômes par jour et nuit suivante"></svg><div class="tip"></div></div>
-</div>
-<div class="card">
-  <div class="ch"><h2>Ce qui atténue ou aggrave</h2><span class="r" id="fR"></span></div>
-  <div class="leg" id="fLeg"></div>
-  <div class="fig" id="fFig"><svg id="fSvg" role="img" aria-label="Pas et stress au travail par jour"></svg><div class="tip"></div></div>
-</div>
 
-<style>
 .ir{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--soft)}
 .ir.hd{border:0;padding:10px 0 0}.ir .nm{font-weight:600}.ir .nm small{display:block;font-weight:500;color:var(--mut);font-size:12px}
 .ir.btnrow{cursor:pointer}
@@ -94,30 +66,16 @@ button,input{font:inherit;color:inherit}
 .sub{font-size:13px;font-weight:600;color:var(--ink2);margin:16px 0 0}
 .empty{font-size:14px;color:var(--ink2);margin:10px 0 4px}
 @media(max-width:480px){.d10{display:none}}
-</style>
-<div class="card">
-  <div class="ch"><h2>Ce qui accompagne mes symptômes</h2><div class="seg" id="aPer" role="group" aria-label="Période d’analyse"><button data-n="30">30 j</button><button data-n="90">90 j</button><button data-n="365">1 an</button></div></div>
-  <div class="seg" id="aOut" role="group" aria-label="Symptôme analysé" style="margin:6px 0 2px"></div>
-  <div id="aBody"></div>
-  <p class="hint">Part des jours avec ce symptôme selon ce qui l’a précédé. Association, pas cause.</p>
-</div>
 
-<style>
+
 .srch{display:flex;gap:8px;margin:8px 0 6px}
 .srch input{flex:1;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}
 .sugg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
 .chip{min-height:36px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip small{font-weight:500;color:var(--mut)}
 .chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}.chip.on small{color:var(--closed)}
-</style>
-<div class="card">
-  <div class="ch"><h2>Explorer un aliment</h2><span class="r" id="xR"></span></div>
-  <div class="srch"><input id="xIn" type="search" placeholder="Ail, lait, Poulet au beurre…" aria-label="Chercher un aliment, un ingrédient ou une recette" autocomplete="off"></div>
-  <div class="sugg" id="xSug"></div>
-  <div id="xBody"></div>
-</div>
 
-<style>
+
 .more{padding-top:4px;padding-bottom:4px}.more summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;min-height:44px;display:flex;align-items:center}.more summary::-webkit-details-marker{display:none}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:4px 28px;padding-bottom:8px}
 .fld{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--soft)}
@@ -126,35 +84,8 @@ button,input{font:inherit;color:inherit}
 .fld input.wide{width:min(100%,16rem);text-align:left}
 .sfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .pvw[hidden]{display:none}.pvw{background:var(--chip);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:14px}
-</style>
-<details class="card more" id="reg">
-  <summary>Sauvegarde, recettes et réglages</summary>
-  <div class="fgrid">
-    <div><div class="lab" style="margin:4px 0 8px">Copie de sauvegarde</div>
-      <p class="hint" style="margin:0" id="bkTxt"></p>
-      <div class="sfoot"><button class="btn sm" id="exp">Créer une copie</button><button class="btn sec sm" id="load">Charger une copie</button></div>
-      <input type="file" id="file" accept=".json,application/json" hidden>
-      <div id="pv" class="pvw" hidden><p id="pvTxt" style="margin:0 0 10px"></p><div class="sfoot" style="margin:0"><button class="btn sm" id="merge">Fusionner</button><button class="btn sec sm" id="repl">Remplacer tout</button><button class="btn sec sm" id="cancel">Annuler</button></div></div>
-      <p class="hint" id="ioMsg" role="status"></p>
-      <p class="hint">Tes saisies restent dans ce navigateur. La copie est un fichier .json à ranger dans iCloud Drive. Une copie de « Mes nuits » peut aussi être chargée.</p></div>
-    <div><div class="lab" style="margin:4px 0 8px">Recettes Airtable</div>
-      <p class="hint" style="margin:0" id="recTxt"></p>
-      <div class="fld"><label for="pat">Jeton d’accès Airtable<small>Lecture seule sur Recettes_Repas · gardé sur cet appareil</small></label><input id="pat" class="wide" type="password" autocomplete="off" placeholder="pat…"></div>
-      <div class="sfoot"><button class="btn sm" id="recLoad">Recharger mes recettes</button></div>
-      <p class="hint" id="recMsg" role="status"></p></div>
-    <div><div class="lab" style="margin:4px 0 2px">Plafonds par jour (rouge dans le graphique)</div><div id="fCaps"></div></div>
-    <div><div class="lab" style="margin:4px 0 2px">Verres standards par unité</div><div id="fStd"></div>
-      <p class="hint">Un cocktail contient souvent plus d’un verre standard (13 g d’alcool au Canada).</p></div>
-  </div>
-</details>
-</div>
 
-<style>
-.sheet{position:fixed;inset:0;z-index:10;display:none}.sheet.on{display:block}
-.sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.35)}
-.panel{position:absolute;right:0;top:0;bottom:0;width:min(100%,540px);background:var(--bg);overflow-y:auto;padding:18px;overscroll-behavior:contain}
-@media(max-width:600px){.panel{top:auto;max-height:94vh;border-radius:24px 24px 0 0;padding:16px 12px 28px}}
-.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.ph h2{margin:0;font-size:18px;font-weight:600}
+
 .rnd{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}.rnd:disabled{opacity:.35;cursor:default}
 .daybar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .dlab{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}.dlab b{font-size:17px;font-weight:600}.dlab input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
@@ -185,21 +116,162 @@ button,input{font:inherit;color:inherit}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));column-gap:18px}
 .tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--chip);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .tag i{width:7px;height:7px;border-radius:50%;background:var(--ink)}.tag.warn{background:var(--card);border:1px solid var(--line)}.tag.warn i{background:#8A8E95}
+
+:root{--acc:light-dark(#2563EB,#7FA8FF)}
+.rail{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:4px;padding:8px 6px;background:var(--card);border-radius:28px;box-shadow:var(--sh)}
+.rail button{width:48px;height:48px;border:0;background:none;border-radius:16px;display:grid;place-items:center;color:var(--mut);cursor:pointer;position:relative}
+.rail svg{width:24px;height:24px;transition:transform .18s ease}
+.rail button:hover{color:var(--ink2)}
+.rail button[aria-current=page]{color:var(--acc)}.rail button[aria-current=page] svg{transform:scale(1.32)}
+.rail .dot{position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--red)}.rail .dot[hidden]{display:none}
+.wrap{padding-left:88px}
+.top{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:2px 0 14px}
+.top h1{font-size:clamp(22px,4vw,28px);font-weight:600;letter-spacing:-.02em;margin:0;margin-right:auto}
+.daybar{display:flex;align-items:center;gap:8px;margin:0}
+.dlab{min-width:9.5em}
+section[data-v]{display:none}section[data-v].on{display:block}
+.sc{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px 20px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:0 16px;align-items:start}
+.bigstat{font-size:15px;color:var(--ink2);margin:10px 0 0}.bigstat b{color:var(--ink)}
+.atab{margin:0 0 14px}
+.tg.tg2{display:grid;grid-template-columns:1fr 1fr}.tgl i{flex:none}
+.pasf{min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;padding:0 16px;gap:6px;font-weight:600;cursor:text}.pasf:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.pasf input{border:0;background:none;outline:none;width:100%;min-width:0;font:inherit;font-size:16px;font-weight:600;padding:0;color:var(--ink)}.pasf span{color:var(--mut);font-weight:500}.sc .t .lab{text-align:left}.tg2 .tgl{justify-content:flex-start;padding:0 14px;text-align:left;line-height:1.2}
+.sc .t span:not(.lab){font-size:12.5px;color:var(--mut)}
+@media(max-width:600px){.rail{left:6px;padding:6px 4px}.rail button{width:44px;height:44px}.wrap{padding-left:68px;padding-right:10px}.sc{padding:16px;border-radius:20px}.top h1{flex:1 1 100%}.dlab{min-width:0}}
+@media(max-height:460px){.rail{gap:0;padding:4px}.rail button{height:42px}}
 </style>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
-  <div class="bd" id="bd"></div>
-  <div class="panel" id="panel">
-    <div class="ph"><h2 id="shT">Saisie</h2><button class="rnd" id="close" aria-label="Fermer"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-    <div class="daybar">
-      <button class="rnd" id="prev" aria-label="Jour précédent"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <label class="dlab"><span class="lab" id="dRel">Aujourd’hui</span><b id="dTxt"></b><input type="date" id="dPick" aria-label="Choisir la date"></label>
-      <button class="rnd" id="next" aria-label="Jour suivant"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </div>
-    <div id="sform"></div>
-    <div class="sfoot"><span id="dState" class="tag warn"><i></i>Journée non saisie</span><button class="btn sec sm" id="markDay">Rien d’autre à noter</button><button class="btn sec sm" id="clearDay">Effacer la journée</button></div>
-    <p class="hint">La nuit de ce soir se note demain matin, dans « Nuit dernière ».</p>
+<nav class="rail" aria-label="Pages"><button data-go="repas" aria-label="Ce que j’ai mangé" title="Ce que j’ai mangé"><svg class="ic off" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M72,88V40a8,8,0,0,1,16,0V88a8,8,0,0,1-16,0ZM216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40ZM200,53.9c-32.17,24.57-38.47,84.42-39.7,106.1H200ZM119.89,38.69a8,8,0,1,0-15.78,2.63L112,88.63a32,32,0,0,1-64,0l7.88-47.31a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></svg><svg class="ic on" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40Zm-96.11-1.31a8,8,0,1,0-15.78,2.63L111.89,88H88V40a8,8,0,0,0-16,0V88H48.11l7.78-46.68a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></svg></button><button data-go="boissons" aria-label="Ce que j’ai bu" title="Ce que j’ai bu"><svg class="ic off" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.33,103.67,183.56,29.74A8,8,0,0,0,175.89,24H80.11a8,8,0,0,0-7.67,5.74L50.67,103.67a63.46,63.46,0,0,0,17.42,64.67A87.39,87.39,0,0,0,120,191.63V232H88a8,8,0,1,0,0,16h80a8,8,0,1,0,0-16H136V191.63a87.41,87.41,0,0,0,51.91-23.29A63.46,63.46,0,0,0,205.33,103.67ZM86.09,40h83.82L190,108.19c.09.3.17.6.25.9-21.42,7.68-45.54-1.6-58.63-8.23C106.43,88.11,86.43,86.49,71.68,88.93ZM177,156.65a71.69,71.69,0,0,1-98,0,47.55,47.55,0,0,1-13-48.46l.45-1.52c12-4.06,31.07-5.14,57.93,8.47,11.15,5.65,29.16,12.85,48.43,12.85a68.64,68.64,0,0,0,19.05-2.6A47.2,47.2,0,0,1,177,156.65Z"/></svg><svg class="ic on" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.33,103.67,183.56,29.74A8,8,0,0,0,175.89,24H80.11a8,8,0,0,0-7.67,5.74L50.67,103.67a63.46,63.46,0,0,0,17.42,64.67A87.41,87.41,0,0,0,120,191.63V232H88a8,8,0,1,0,0,16h80a8,8,0,1,0,0-16H136V191.63a87.39,87.39,0,0,0,51.91-23.29A63.48,63.48,0,0,0,205.33,103.67ZM86.09,40h83.82L190,108.19c.09.3.17.6.25.9-21.42,7.68-45.54-1.6-58.63-8.23C106.43,88.11,86.43,86.49,71.68,88.93Z"/></svg></button><button data-go="nuit" aria-label="Ma nuit" title="Ma nuit"><svg class="ic off" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,72H32V48a8,8,0,0,0-16,0V208a8,8,0,0,0,16,0V176H240v32a8,8,0,0,0,16,0V112A40,40,0,0,0,216,72ZM32,88h72v72H32Zm88,72V88h96a24,24,0,0,1,24,24v48Z"/></svg><svg class="ic on" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,72H32V48a8,8,0,0,0-16,0V208a8,8,0,0,0,16,0V176H240v32a8,8,0,0,0,16,0V112A40,40,0,0,0,216,72ZM32,88h72v72H32Z"/></svg></button><button data-go="journee" aria-label="Ma journée" title="Ma journée"><svg class="ic off" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg><svg class="ic on" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm8,24a64,64,0,1,0,64,64A64.07,64.07,0,0,0,128,64ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></button><button data-go="analyses" aria-label="Analyses" title="Analyses"><svg class="ic off" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg><svg class="ic on" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1,0-16h8V136a8,8,0,0,1,8-8H72a8,8,0,0,1,8,8v64H96V88a8,8,0,0,1,8-8h32a8,8,0,0,1,8,8V200h16V40a8,8,0,0,1,8-8h40a8,8,0,0,1,8,8V200h8A8,8,0,0,1,232,208Z"/></svg></button><button data-go="reglages" aria-label="Ajustements et sauvegarde" title="Ajustements et sauvegarde"><svg class="ic off" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"/></svg><svg class="ic on" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M237.94,107.21a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A111.92,111.92,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.63a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z"/></svg><i class="dot" id="bkDot" hidden></i></button></nav>
+<main class="wrap">
+<header class="top"><h1 id="pgT"></h1>
+  <div class="daybar" id="dayBar">
+    <button class="rnd" id="prev" aria-label="Jour précédent"><svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button>
+    <label class="dlab"><span class="lab" id="dRel">Aujourd’hui</span><b id="dTxt"></b><input type="date" id="dPick" aria-label="Choisir la date"></label>
+    <button class="rnd" id="next" aria-label="Jour suivant"><svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
   </div>
+</header>
+<div class="note" id="note"></div>
+<div id="entry">
+  <section data-v="repas" id="v-repas"></section>
+  <section data-v="boissons" id="v-boissons"></section>
+  <section data-v="nuit" id="v-nuit"></section>
+  <section data-v="journee" id="v-journee"></section>
 </div>
+
+<section data-v="analyses">
+  <p class="sum" id="sum" style="margin:0 0 12px;font-size:15px;font-weight:500;color:var(--ink2);max-width:72ch"></p>
+  <div class="seg atab" id="aTab" role="group" aria-label="Vue d’analyse"><button data-t="g">Graphiques</button><button data-t="p">Pistes</button><button data-t="x">Un aliment</button></div>
+  <div data-pane="g">
+    <div class="bar"><div class="seg" id="pSeg" role="group" aria-label="Période des graphiques"><button data-p="7">7 j</button><button data-p="14">14 j</button><button data-p="30">30 j</button></div></div>
+    <div class="card"><div class="ch"><h2>Ce que j’ai consommé</h2><span class="r" id="cR"></span></div><div class="leg" id="cLeg"></div>
+      <div class="fig" id="cFig"><svg id="cSvg" role="img" aria-label="Repas, collations et alcool par jour"></svg><div class="tip"></div></div></div>
+    <div class="card"><div class="ch"><h2>Ma santé</h2><span class="r" id="hR"></span></div><div class="leg" id="hLeg"></div>
+      <div class="fig" id="hFig"><svg id="hSvg" role="img" aria-label="Symptômes par jour et nuit suivante"></svg><div class="tip"></div></div></div>
+    <div class="card"><div class="ch"><h2>Ce qui atténue ou aggrave</h2><span class="r" id="fR"></span></div><div class="leg" id="fLeg"></div>
+      <div class="fig" id="fFig"><svg id="fSvg" role="img" aria-label="Pas et stress au travail par jour"></svg><div class="tip"></div></div></div>
+  </div>
+  <div data-pane="p">
+    <div class="card"><div class="ch"><h2>Ce qui accompagne mes symptômes</h2><div class="seg" id="aPer" role="group" aria-label="Période d’analyse"><button data-n="30">30 j</button><button data-n="90">90 j</button><button data-n="365">1 an</button></div></div>
+      <div class="seg" id="aOut" role="group" aria-label="Symptôme analysé" style="margin:6px 0 2px"></div>
+      <div id="aBody"></div><p class="hint">Part des jours avec ce symptôme selon ce qui l’a précédé. Association, pas cause.</p></div>
+  </div>
+  <div data-pane="x">
+    <div class="card"><div class="ch"><h2>Explorer un aliment</h2><span class="r" id="xR"></span></div>
+      <div class="srch"><label class="sfield"><svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input id="xIn" type="search" placeholder="Ail, lait, Poulet au beurre…" aria-label="Chercher un aliment, un ingrédient ou une recette" autocomplete="off"></label></div>
+      <div class="sugg" id="xSug"></div><div id="xBody"></div></div>
+  </div>
+</section>
+
+<section data-v="reglages" id="reg">
+  <div class="cols">
+    <div class="sc"><div class="lab" style="margin:0 0 8px">Apparence</div>
+      <div class="seg" id="thSeg" role="group" aria-label="Apparence"><button data-th="auto">Automatique</button><button data-th="light">Clair</button><button data-th="dark">Sombre</button></div>
+      <p class="hint">Automatique suit le réglage clair ou sombre de ton iPhone.</p></div>
+    <div class="sc"><div class="lab" style="margin:0 0 8px">Copie de sauvegarde</div>
+      <p class="hint" style="margin:0" id="bkTxt"></p>
+      <div class="sfoot"><button class="btn sm" id="exp"><svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M178.34,165.66,160,147.31V208a8,8,0,0,1-16,0V147.31l-18.34,18.35a8,8,0,0,1-11.32-11.32l32-32a8,8,0,0,1,11.32,0l32,32a8,8,0,0,1-11.32,11.32ZM160,40A88.08,88.08,0,0,0,81.29,88.68,64,64,0,1,0,72,216h40a8,8,0,0,0,0-16H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.12A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,100.8,66,8,8,0,0,0,3.2,15.34,7.9,7.9,0,0,0,3.2-.68A88,88,0,0,0,160,40Z"/></svg>Créer une copie</button><button class="btn sec sm" id="load"><svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M248,128a87.34,87.34,0,0,1-17.6,52.81,8,8,0,1,1-12.8-9.62A71.34,71.34,0,0,0,232,128a72,72,0,0,0-144,0,8,8,0,0,1-16,0,88,88,0,0,1,3.29-23.88C74.2,104,73.1,104,72,104a48,48,0,0,0,0,96H96a8,8,0,0,1,0,16H72A64,64,0,1,1,81.29,88.68,88,88,0,0,1,248,128Zm-69.66,42.34L160,188.69V128a8,8,0,0,0-16,0v60.69l-18.34-18.35a8,8,0,0,0-11.32,11.32l32,32a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg>Charger une copie</button></div>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <div id="pv" class="pvw" hidden><p id="pvTxt" style="margin:0 0 10px"></p><div class="sfoot" style="margin:0"><button class="btn sm" id="merge">Fusionner</button><button class="btn sec sm" id="repl">Remplacer tout</button><button class="btn sec sm" id="cancel">Annuler</button></div></div>
+      <p class="hint" id="ioMsg" role="status"></p>
+      <p class="hint">Tes saisies restent dans ce navigateur. La copie est un fichier .json à ranger dans iCloud Drive. Une copie de « Mes nuits » peut aussi être chargée.</p></div>
+    <div class="sc"><div class="lab" style="margin:0 0 8px">Recettes Airtable</div>
+      <p class="hint" style="margin:0" id="recTxt"></p>
+      <div class="fld"><label for="pat">Jeton d’accès Airtable<small>Lecture seule sur Recettes_Repas · gardé sur cet appareil</small></label><input id="pat" class="wide" type="password" autocomplete="off" placeholder="pat…"></div>
+      <div class="sfoot"><button class="btn sm" id="recLoad"><svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></svg>Recharger mes recettes</button></div>
+      <p class="hint" id="recMsg" role="status"></p></div>
+    <div class="sc"><div class="lab" style="margin:0 0 2px">Plafonds par jour (en bleu dans les graphiques)</div><div id="fCaps"></div></div>
+    <div class="sc"><div class="lab" style="margin:0 0 2px">Verres standards par unité</div><div id="fStd"></div>
+      <p class="hint">Un cocktail contient souvent plus d’un verre standard (13 g d’alcool au Canada).</p></div>
+    <div class="sc"><div class="lab" style="margin:0 0 8px">Effacer une journée</div><p class="hint" style="margin:0" id="clrTxt"></p>
+      <div class="sfoot"><button class="btn sec sm" id="clearDay">Effacer cette journée</button></div></div>
+  </div>
+</section>
+</main>
+<style>
+/* Charte Gontran : noir, blanc, gris et un seul bleu. Le bleu = action, état actif et ce qui est à signaler dans les données. */
+:root{color-scheme:light;--accent:#5B8DBE;--accent-dark:#3F6E9C;--accent-08:rgba(91,141,190,.08);--accent-35:rgba(91,141,190,.35);
+--paper:#FFFFFF;--ctl:#FFFFFF;--pop:#FFFFFF;--accent-txt:#3F6E9C;--bg:#FFFFFF;--card:#F1F1F1;--ink:#111111;--ink2:#111111;--mut:#6E6E6E;--line:#E0E0E0;--soft:#E6E6E6;--chip:#EDEDED;
+--open:#A3A3A3;--closed:#C2C2C2;--seg:#E6E6E6;--red:#5B8DBE;--redt:#3F6E9C;--redbg:rgba(91,141,190,.08);--acc:#5B8DBE;
+--danger:#B0473A;--danger-bg:#FBF1EF;--sh:0 1px 3px rgba(0,0,0,.06);--sheet:0 8px 32px rgba(0,0,0,.12);
+--ease-out:cubic-bezier(.23,1,.32,1)}
+body{font:16px/1.5 Arial,Helvetica,sans-serif;background:var(--paper);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.ic{width:1.15em;height:1.15em;flex:none}
+h1,.top h1{font-size:24px;line-height:30px;font-weight:700;letter-spacing:0}
+.ch h2{font-size:20px;line-height:26px;font-weight:700}
+.lab{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.05em;color:var(--mut)}
+.hint,.ch .r{font-size:12px;line-height:16px;color:var(--mut)}
+.leg{font-size:12px;font-weight:400;color:var(--mut)}.leg b{color:var(--ink)}
+.card,.sc{background:var(--card);border-radius:16px;box-shadow:var(--sh)}
+.rail{background:var(--card);border-radius:16px;box-shadow:var(--sh);left:calc(8px + env(safe-area-inset-left))}
+.rail button{border-radius:8px;color:#6E6E6E}
+.rail svg{width:26px;height:26px;transition:none}
+.rail .on{display:none}.rail button[aria-current=page] .off{display:none}.rail button[aria-current=page] .on{display:block;width:32px;height:32px}
+.rail button[aria-current=page]{color:var(--accent);background:var(--accent-08)}
+.rail .dot{background:var(--accent);box-shadow:0 0 0 2px var(--card)}
+button,.btn,.tgl,.chip,.rnd,.seg button,.step button,.it button,.rail button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform 140ms var(--ease-out)}
+.btn{background:var(--accent);color:#fff;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;height:44px}
+.btn.sm{height:44px;border-radius:8px}
+.btn.sec{background:var(--ctl);color:var(--ink);border:1px solid var(--line)}
+.btn .ic{width:18px;height:18px}
+.rnd{border-radius:8px;background:var(--ctl);border-color:var(--line)}
+.seg{background:var(--seg);border-radius:8px}.seg button{border-radius:6px;font-size:14px;color:var(--ink);min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ctl);color:var(--accent-txt);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tgl{background:var(--ctl);border-color:var(--line);font-size:16px;font-weight:400}
+.tgl i{border-color:var(--open)}
+.tgl[aria-pressed=true]{background:var(--accent-08);border-color:var(--accent-35);color:var(--accent-txt);font-weight:700}.tgl[aria-pressed=true] i{background:var(--accent);border-color:var(--accent)}
+.tgl.ok[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}.tgl.ok[aria-pressed=true] i{background:#fff;border-color:#fff}
+.pasf{background:var(--ctl);border-color:var(--line);font-weight:400}.pasf input{font-weight:700}
+.step button{border-radius:8px;background:var(--ctl);border-color:var(--line);display:grid;place-items:center}.step button .ic{width:20px;height:20px}
+.step button.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.step output{font-weight:700}
+.add input,.fld input,.srch input,.pin input{border-radius:8px;background:var(--ctl);border-color:var(--line);font-size:16px}
+.sfield{flex:1;display:flex;align-items:center;gap:8px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--ctl);padding:0 12px;color:var(--mut)}
+.sfield input{border:0!important;outline:none;height:40px;padding:0!important;flex:1;min-width:0;background:none}
+.it{background:var(--ctl);border:1px solid var(--line);font-weight:400;font-size:14px}.it button{display:grid;place-items:center;width:36px;height:36px}.it button .ic{width:16px;height:16px}
+.chip{background:var(--ctl);border-color:var(--line);font-weight:400;font-size:14px}.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}.chip.on small{color:#fff}
+.tag{background:var(--chip)}.d10 i{background:var(--closed)}.d10 i.b{background:var(--accent)}
+.pv b{font-weight:700}.over{color:var(--accent-txt)}
+.tip{background:var(--pop);border-radius:8px;box-shadow:var(--sheet);font-size:14px}
+.note{color:var(--danger);background:var(--danger-bg);padding:8px 12px;border-radius:8px}
+.pvw{background:var(--ctl);border:1px solid var(--line);border-radius:8px}
+.axl{fill:var(--ink);font-size:12px;font-weight:700}.ax{fill:var(--mut);font-size:11px;font-weight:400}
+:focus-visible{outline:none;box-shadow:0 0 0 2px #FFF,0 0 0 4px #3F6E9C}
+.btn:active,.tgl:active,.chip:active,.seg button:active,.rnd:active,.rail button:active{transform:scale(.97)}
+.step button:active,.it button:active{transform:scale(.88)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--accent-dark)}.btn.sec:hover,.tgl:hover,.chip:hover,.rnd:hover{border-color:var(--open)}.rail button:not([aria-current]):hover{color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){button,.btn,.tgl,.chip{transition:none}}
+@media(max-width:600px){.card,.sc{border-radius:16px}}
+
+/* Version sombre (déduite de la charte, qui ne définit que le clair) : mêmes rôles, gris inversés, un seul bleu */
+:root[data-theme=dark]{color-scheme:dark;--paper:#121212;--bg:#121212;--card:#1E1E1E;--ctl:#2A2A2A;--pop:#2A2A2A;--ink:#F2F2F2;--ink2:#F2F2F2;--mut:#A8A8A8;
+--line:#3A3A3A;--soft:#2C2C2C;--chip:#262626;--open:#6E6E6E;--closed:#4A4A4A;--seg:#2A2A2A;--accent-txt:#8DB4DC;--redt:#8DB4DC;
+--accent-08:rgba(91,141,190,.16);--accent-35:rgba(91,141,190,.5);--redbg:rgba(91,141,190,.16);--danger:#E8958A;--danger-bg:#2A1A18;
+--sh:0 1px 3px rgba(0,0,0,.5);--sheet:0 8px 32px rgba(0,0,0,.6)}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:#3A3A3A;box-shadow:none}
+:root[data-theme=dark] .rail button{color:#A8A8A8}:root[data-theme=dark] .rail button[aria-current=page]{color:#8DB4DC}
+:root[data-theme=dark] :focus-visible{box-shadow:0 0 0 2px #121212,0 0 0 4px #8DB4DC}
+@media (hover:hover) and (pointer:fine){:root[data-theme=dark] .rail button:not([aria-current]):hover{color:#F2F2F2}}
+</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <pattern id="hat" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" style="stroke:var(--ink);stroke-width:1.2"/></pattern>
 <pattern id="hatr" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" style="stroke:var(--red);stroke-width:1.2"/></pattern>
@@ -214,6 +286,8 @@ const ALC=[{k:'biere',n:'Bière',f:0},{k:'vin',n:'Vin',f:1},{k:'cocktail',n:'Coc
 const SNK=[{k:'sj',n:'Salée de jour',g:'s',f:0,mom:'j'},{k:'ss',n:'Salée de soir',g:'s',f:1,mom:'s'},{k:'dj',n:'Sucrée de jour',g:'d',f:0,mom:'j'},{k:'ds',n:'Sucrée de soir',g:'d',f:1,mom:'s'}];
 const MEALS=[{k:'dej',n:'Déjeuner',mom:'j'},{k:'din',n:'Dîner',mom:'j'},{k:'sou',n:'Souper',mom:'s'}];
 const OUT=[{k:'vj',n:'Mal de ventre le jour',s:'Ventre jour'},{k:'vs',n:'Mal de ventre le soir',s:'Ventre soir'},{k:'nr',n:'Nuit avec réveils fréquents',s:'Réveils',night:1},{k:'nd',n:'Nuit avec problème de digestion',s:'Digestion',night:1}];
+const STRESS=['Aucun','Faible','Moyen','Élevé'],PASB=[[0,'Moins de 6 k'],[6000,'6 à 8 k'],[8000,'8 à 10 k'],[10000,'10 k et plus']];
+const pasBand=p=>p==null?null:p>=10000?10000:p>=8000?8000:p>=6000?6000:0,pasLab=p=>p==null?'—':PASB.find(b=>b[0]===pasBand(p))[1];
 const TIERS=[6000,8000,10000],NUMK=['biere','vin','cocktail','sj','ss','dj','ds'];
 const DEF={cap:{alcool:2,salee:1,sucree:1},std:{biere:1,vin:1,cocktail:1}};
 const FAM=[['Produits laitiers',/(\blait|crème|creme|fromage|parmesan|mozzarella|ricotta|cheddar|f[ée]ta|halloumi|beurre(?! d.arachide)|yogourt|yaourt|mascarpone|gruy[èe]re|emmental|bocconcini|cottage|babeurre|cr[èe]me sure)/],
@@ -246,7 +320,7 @@ cur=today();
 function cleanItem(o){if(!o||typeof o!=='object')return null;if(o.r&&/^rec[A-Za-z0-9]{14}$/.test(o.r))return{r:o.r,n:String(o.n||'').slice(0,120)};if(o.t&&String(o.t).trim())return{t:String(o.t).trim().slice(0,80)};return null}
 function clean(o){o=o||{};const r={};for(const k of NUMK)r[k]=Math.round(num(o[k],0,99));
  for(const k of ['vj','vs','nr','nd'])r[k]=o[k]?1:0;r.ns=o.ns?1:0;r.h=o.h===0?0:1;r.x=o.x?1:0;
- r.pas=o.pas==null||o.pas===''?null:Math.round(num(o.pas,0,100000));r.stress=[1,2,3].includes(+o.stress)?+o.stress:null;
+ r.pas=o.pas==null||o.pas===''?null:Math.round(num(o.pas,0,100000));r.stress=o.stress!=null&&o.stress!==''&&[0,1,2,3].includes(+o.stress)?+o.stress:null;
  r.repas={};for(const m of MEALS)r.repas[m.k]=Array.isArray(o.repas&&o.repas[m.k])?o.repas[m.k].map(cleanItem).filter(Boolean).slice(0,20):[];return r}
 function cleanCfg(o){o=o||{};const c=JSON.parse(JSON.stringify(DEF));for(const k in c.cap)if(o.cap&&k in o.cap)c.cap[k]=nn(o.cap[k]);for(const k in c.std)if(o.std&&o.std[k]!=null)c.std[k]=num(o.std[k],0,5);return c}
 const std=r=>r?ALC.reduce((s,a)=>s+r[a.k]*cfg.std[a.k],0):0;
@@ -284,8 +358,9 @@ const FAC=[
  {n:'Moins de 6 000 pas',h:(D,o)=>{const r=days[evDay(D,o)];return r&&r.pas!=null?r.pas<6000:null}},
  {n:'8 000 pas et plus',h:(D,o)=>{const r=days[evDay(D,o)];return r&&r.pas!=null?r.pas>=8000:null}},
  {n:'10 000 pas et plus',h:(D,o)=>{const r=days[evDay(D,o)];return r&&r.pas!=null?r.pas>=10000:null}},
- {n:'Stress au travail 2 ou 3',h:(D,o)=>{const r=days[D];return r&&r.stress?r.stress>=2:null}},
- {n:'Stress au travail 3',h:(D,o)=>{const r=days[D];return r&&r.stress?r.stress===3:null}},
+ {n:'Stress au travail 2 ou 3',h:(D,o)=>{const r=days[D];return r&&r.stress!=null?r.stress>=2:null}},
+ {n:'Aucun stress',h:(D,o)=>{const r=days[D];return r&&r.stress!=null?r.stress===0:null}},
+ {n:'Stress au travail 3',h:(D,o)=>{const r=days[D];return r&&r.stress!=null?r.stress===3:null}},
  {n:'Nuit précédente avec réveils',h:(D,o)=>{const r=days[add(D,-1)];return nightKnown(r)?r.nr===1:null}}];
 function compare(keys,o,pred){let a=[],b=[];for(const D of keys){const v=outVal(D,o);if(v==null)continue;const h=pred(D);if(h==null)continue;(h?a:b).push(v)}
  const ra=a.length?a.reduce((x,y)=>x+y,0)/a.length:null,rb=b.length?b.reduce((x,y)=>x+y,0)/b.length:null;
@@ -304,7 +379,7 @@ function loadLocal(){try{const o=JSON.parse(localStorage.getItem(SK)||'{}');for(
 function bkInfo(){let t=0;try{t=+localStorage.getItem(BK)||0}catch(e){}const n=Object.keys(days).length;if(!n)return{txt:'Aucune donnée',bad:0,long:'Aucune saisie pour l’instant : rien à sauvegarder.'};
  if(!t)return{txt:'Aucune copie',bad:1,long:`${n} journée${n>1?'s':''} sur cet appareil, jamais sauvegardée${n>1?'s':''}.`};
  const age=Math.floor((Date.now()-t)/864e5),d=key(new Date(t));return{txt:age>7?`Copie il y a ${age} j`:'Copie : '+fdn(d,{day:'numeric',month:'short'}),bad:age>7,long:`Dernière copie le ${fd(d,{weekday:'long',day:'numeric',month:'long'})}.`}}
-function setSync(){const s=$('#sync');if(storeErr){s.textContent='Enregistrement impossible';s.classList.add('bad');return}const i=bkInfo();s.textContent=i.txt;s.classList.toggle('bad',!!i.bad);$('#bkTxt').textContent=i.long}
+function setSync(){const i=bkInfo();$('#bkDot').hidden=!(i.bad||storeErr);$('#bkTxt').textContent=storeErr?'Ce navigateur refuse d’enregistrer : crée une copie maintenant.':i.long}
 function save(k){local();pend[k]=0;setSync()}
 function sched(k){pend[k]=1;clearTimeout(tm[k]);tm[k]=setTimeout(()=>save(k),300)}
 function saveCfg(){clearTimeout(cfgT);cfgT=setTimeout(()=>{local();setSync()},300)}
@@ -357,12 +432,12 @@ function drawF(){const s=$('#fSvg'),g=geo(s);if(!g.W)return;const d=Math.max(4,M
   if(r.stress)for(let j=0;j<r.stress;j++)o+=sym('c',0,x,strB-1-d/2-j*st,d,r.stress===3);
   o+='</g>'});
  o+=xlabels(g,H);s.innerHTML=o;s._g=g;
- const pv=g.ks.map(k=>days[k]).filter(r=>r&&r.pas!=null),sv=g.ks.map(k=>days[k]).filter(r=>r&&r.stress);$('#fR').textContent=(pv.length?fm(Math.round(pv.reduce((a,r)=>a+r.pas,0)/pv.length))+' pas/jour':'pas non saisis')+(sv.length?` · stress moyen ${fm(sv.reduce((a,r)=>a+r.stress,0)/sv.length)}`:'')}
+ const pv=g.ks.map(k=>days[k]).filter(r=>r&&r.pas!=null),sv=g.ks.map(k=>days[k]).filter(r=>r&&r.stress!=null);$('#fR').textContent=(pv.length?fm(Math.round(pv.reduce((a,r)=>a+r.pas,0)/pv.length))+' pas/jour':'pas non saisis')+(sv.length?` · stress moyen ${fm(sv.reduce((a,r)=>a+r.stress,0)/sv.length)}`:'')}
 
 function legends(){const L=a=>a.map(([sh,f,t,red])=>`<span>${ico(sh,f,red)}${t}</span>`).join('');
  $('#cLeg').innerHTML=`<span><b>Repas</b><svg width="10" height="12" aria-hidden="true"><rect class="m0" x="2" y="1" width="6" height="10" rx="2"/></svg>noté</span>`+L([['c',0,'Bière'],['c',1,'Vin'],['c',2,'Cocktail'],['t',0,'Salée jour'],['t',1,'Salée soir'],['s',0,'Sucrée jour'],['s',1,'Sucrée soir'],['c',0,'Au-delà du plafond',true]])+(sel?`<span>${ico('v',0)}Contient « ${esc(exName(sel))} »</span>`:'');
  $('#hLeg').innerHTML=`<span>${ico('c',0,true)}Oui</span><span><svg width="10" height="10" aria-hidden="true"><circle class="no" cx="5" cy="5" r="1.8"/></svg>Non</span><span>Vide = non saisi · nuit = celle qui suit la journée</span>`;
- $('#fLeg').innerHTML=L([['p',0,'Palier atteint (6, 8, 10 k)'],['p',1,'Non atteint'],['p',1,'Sous 6 000',true],['c',0,'Niveau de stress'],['c',0,'Stress 3',true]])}
+ $('#fLeg').innerHTML=L([['p',0,'Palier atteint (6, 8, 10 k)'],['p',1,'Non atteint'],['p',1,'Sous 6 000',true],['c',0,'Niveau de stress (vide = aucun)'],['c',0,'Stress 3',true]])}
 
 /* ---------- infobulle partagée ---------- */
 function tipHtml(k){const r=days[k];let h=`<div class="d">${esc(fd(k,{weekday:'long',day:'numeric',month:'long'}))}</div>`;if(!r)return h+'Non saisi';if(r.x)return h+'Journée non saisie<br>'+(nightKnown(r)?(r.nr||r.nd?`<span class="over">Nuit : ${[r.nr?'réveils fréquents':'',r.nd?'digestion':''].filter(Boolean).join(', ')}</span>`:'Nuit sans problème'):'Nuit non saisie');
@@ -371,7 +446,7 @@ function tipHtml(k){const r=days[k];let h=`<div class="d">${esc(fd(k,{weekday:'l
  if(sn.length)h+=`<div class="d">Collations</div>${esc(sn.join(', '))}`;if(al.length)h+=`<div class="d">Alcool</div>${esc(al.join(', '))}`;
  const sy=OUT.filter(u=>!u.night&&r[u.k]).map(u=>u.n);h+=`<div class="d">Santé</div>${!r.h?'Non saisie':sy.length?`<span class="over">${esc(sy.join(', '))}</span>`:'Pas de mal de ventre'}`;
  h+=`<br>${nightKnown(r)?(r.nr||r.nd?`<span class="over">Nuit : ${[r.nr?'réveils fréquents':'',r.nd?'digestion':''].filter(Boolean).join(', ')}</span>`:'Nuit sans problème'):'Nuit non saisie'}`;
- h+=`<div class="d">Facteurs</div>Pas : ${r.pas!=null?fm(r.pas):'—'} · stress : ${r.stress||'—'}`;return h}
+ h+=`<div class="d">Facteurs</div>Pas : ${r.pas!=null?fm(r.pas):'—'} · stress : ${r.stress==null?'—':STRESS[r.stress].toLowerCase()}`;return h}
 function hover(e){const fig=e.currentTarget,s=fig.querySelector('svg'),g=s._g;if(!g)return;const b=s.getBoundingClientRect(),i=Math.floor((e.clientX-b.left-g.pl)/g.cw);if(i<0||i>=g.N){unhover();return}
  if(i!==hi){hi=i;drawAll()}$$('.tip').forEach(t=>t.style.display='none');const tip=fig.querySelector('.tip');tip.innerHTML=tipHtml(g.ks[i]);tip.style.display='block';const x=e.clientX-b.left,tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(b.width-tw,x-tw/2))+'px';tip.style.top='4px'}
 function unhover(){hi=-1;$$('.tip').forEach(t=>t.style.display='none');drawAll()}
@@ -417,33 +492,43 @@ function summary(){let best=null;for(const u of OUT){const keys=win(90);const kn
  const ks=win(pp),vb=ks.filter(k=>outVal(k,'vj')===1||outVal(k,'vs')===1).length,nb=ks.filter(k=>outVal(k,'nr')===1||outVal(k,'nd')===1).length,n=ks.filter(k=>days[k]).length;
  $('#sum').innerHTML=best?`Piste principale sur 90 jours : <b>${esc(best.u.n)}</b> dans ${pc(best.x.ra)} des cas après <b>${esc(best.nm)}</b>, contre ${pc(best.x.rb)} sinon.`:n?`Sur ${pp} jours : ${vb} jour${vb>1?'s':''} avec mal de ventre et ${nb} nuit${nb>1?'s':''} difficile${nb>1?'s':''}. Les pistes apparaîtront après quelques semaines de saisie.`:'Note tes repas, tes collations et tes symptômes : les liens apparaîtront après quelques semaines.'}
 
-/* ---------- saisie ---------- */
-const sheet=$('#sheet');
-function openS(k){cur=k||today();buildForm();sheet.classList.add('on');document.body.style.overflow='hidden';$('#panel').scrollTop=0;setTimeout(()=>$('#close').focus(),0)}
-function closeS(){sheet.classList.remove('on');document.body.style.overflow='';clrReset();$('#fab').focus()}
-$('#fab').onclick=()=>openS();$('#close').onclick=closeS;$('#bd').onclick=closeS;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))closeS()});
-const stepper=(k,n,icon)=>`<div class="row"><span class="nm">${icon}${n}</span><div class="step"><button data-k="${k}" data-d="-1" aria-label="Retirer : ${n}">−</button><output id="o-${k}">0</output><button class="p" data-k="${k}" data-d="1" aria-label="Ajouter : ${n}">+</button></div></div>`;
-function buildForm(){const y=add(cur,-1);
- $('#sform').innerHTML=`<div class="sc"><div class="t"><span class="lab">Nuit dernière</span><span id="nl"></span></div><div class="tg">
-  <button class="tgl" data-ni="nr" aria-pressed="false"><i></i>Réveils fréquents</button><button class="tgl" data-ni="nd" aria-pressed="false"><i></i>Problème de digestion</button><button class="tgl ok" data-ni="ok" aria-pressed="false"><i></i>Nuit sans problème</button></div></div>
- <div class="sc"><div class="t"><span class="lab">Repas</span><span>recette ou aliment</span></div>${MEALS.map(m=>`<div class="meal"><b>${m.n}</b><div class="items" id="it-${m.k}"></div><div class="add"><input data-m="${m.k}" type="text" enterkeyhint="done" placeholder="Ajouter au ${m.n.toLowerCase()}…" aria-label="Ajouter au ${m.n.toLowerCase()}" autocomplete="off"><button class="btn sm" data-addm="${m.k}">Ajouter</button></div><div class="ac" id="ac-${m.k}"></div></div>`).join('')}</div>
- <div class="sc"><div class="t"><span class="lab">Collations</span></div><div class="g2">${SNK.map(s=>stepper(s.k,s.n,ico(s.g==='s'?'t':'s',s.f))).join('')}</div></div>
- <div class="sc"><div class="t"><span class="lab">Alcool</span></div>${ALC.map(a=>stepper(a.k,a.n,ico('c',a.f))).join('')}</div>
- <div class="sc"><div class="t"><span class="lab">Santé de la journée</span></div><div class="tg"><button class="tgl" data-h="vj" aria-pressed="false"><i></i>Mal de ventre le jour</button><button class="tgl" data-h="vs" aria-pressed="false"><i></i>Mal de ventre le soir</button></div></div>
- <div class="sc"><div class="t"><span class="lab">Facteurs</span></div><div class="lab" style="margin:4px 0 6px">Pas</div><div class="pin"><input id="pasIn" type="number" inputmode="numeric" min="0" max="100000" placeholder="0" aria-label="Nombre de pas">${TIERS.map(t=>`<button class="tier" data-tier="${t}" aria-pressed="false">${t/1000} k+</button>`).join('')}</div>
- <div class="lab" style="margin:14px 0 6px">Stress au travail</div><div class="seg" id="stSeg" role="group" aria-label="Stress au travail"><button data-st="1">1 · faible</button><button data-st="2">2 · moyen</button><button data-st="3">3 · élevé</button></div></div>`;upd()}
+/* ---------- pages ---------- */
+const PAGES={repas:'Ce que j’ai mangé',boissons:'Ce que j’ai bu',nuit:'Ma nuit',journee:'Ma journée',analyses:'Analyses',reglages:'Ajustements et sauvegarde'},ENTRY=['repas','boissons','nuit','journee'];
+let page='',aTab='g';
+function route(){let v=(location.hash||'').slice(1);if(!PAGES[v]){let last='';try{last=localStorage.getItem('js-page')||''}catch(e){}v=PAGES[last]?last:(new Date().getHours()<11?'nuit':'repas')}
+ const changed=v!==page;page=v;try{localStorage.setItem('js-page',v)}catch(e){}
+ $$('.rail button').forEach(b=>{if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $$('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));$('#pgT').textContent=PAGES[v];$('#dayBar').style.display=ENTRY.includes(v)?'':'none';
+ $$('#aTab button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===aTab));$$('[data-pane]').forEach(p=>p.style.display=p.dataset.pane===aTab?'':'none');
+ if(changed)scrollTo(0,0);upd();if(v==='analyses')requestAnimationFrame(()=>{hi=-1;drawAll()});if(v==='reglages')fillCfg()}
+$('.rail').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(location.hash==='#'+b.dataset.go)route();else location.hash=b.dataset.go});
+addEventListener('hashchange',route);
+$('#aTab').addEventListener('click',e=>{const b=e.target.closest('button');if(b){aTab=b.dataset.t;route()}});
+const PH={"plus": "<svg class=\"ic\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>", "minus": "<svg class=\"ic\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z\"/></svg>", "x": "<svg class=\"ic\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg>"};
+const stepper=(k,n,icon)=>`<div class="row"><span class="nm">${icon}${n}</span><div class="step"><button data-k="${k}" data-d="-1" aria-label="Retirer : ${n}">${PH.minus}</button><output id="o-${k}">0</output><button class="p" data-k="${k}" data-d="1" aria-label="Ajouter : ${n}">${PH.plus}</button></div></div>`;
+function buildForm(){
+ $('#v-repas').innerHTML=`<div class="cols"><div class="sc"><div class="t"><span class="lab">Repas</span><span>une recette ou un aliment</span></div>${MEALS.map(m=>`<div class="meal"><b>${m.n}</b><div class="items" id="it-${m.k}"></div><div class="add"><input data-m="${m.k}" type="text" enterkeyhint="done" placeholder="Ajouter au ${m.n.toLowerCase()}…" aria-label="Ajouter au ${m.n.toLowerCase()}" autocomplete="off"><button class="btn sm" data-addm="${m.k}">Ajouter</button></div><div class="ac" id="ac-${m.k}"></div></div>`).join('')}</div>
+  <div class="sc"><div class="t"><span class="lab">Collations</span></div>${SNK.map(s=>stepper(s.k,s.n,ico(s.g==='s'?'t':'s',s.f))).join('')}</div></div>`;
+ $('#v-boissons').innerHTML=`<div class="cols"><div class="sc"><div class="t"><span class="lab">Alcool</span><span id="stdTxt"></span></div>${ALC.map(a=>stepper(a.k,a.n,ico('c',a.f))).join('')}</div></div>`;
+ $('#v-nuit').innerHTML=`<div class="cols"><div class="sc"><div class="t"><span class="lab" id="nl"></span></div><div class="tg tg2">
+  <button class="tgl" data-ni="nr" aria-pressed="false"><i></i>Réveils</button><button class="tgl" data-ni="nd" aria-pressed="false"><i></i>Digestion</button><button class="tgl ok" data-ni="ok" aria-pressed="false"><i></i>Bonne nuit</button></div>
+  <p class="hint">Réveils = réveils fréquents. Digestion = problème de digestion. Bonne nuit = ni l’un ni l’autre.</p></div></div>`;
+ $('#v-journee').innerHTML=`<div class="cols"><div class="sc"><div class="t"><span class="lab">Mal de ventre</span><span>coche ce qui s’applique</span></div><div class="tg tg2"><button class="tgl" data-h="vj" aria-pressed="false"><i></i>Le jour</button><button class="tgl" data-h="vs" aria-pressed="false"><i></i>Le soir</button></div>
+  <p class="hint">Rien de coché = pas de mal de ventre ce jour-là.</p></div>
+  <div class="sc"><div class="t"><span class="lab">Stress au travail</span><span>une seule réponse</span></div><div class="tg tg2" role="radiogroup" aria-label="Stress au travail">${STRESS.map((n,v)=>`<button class="tgl ok" role="radio" data-st="${v}" aria-pressed="false"><i></i>${n}</button>`).join('')}</div></div>
+  <div class="sc"><div class="t"><span class="lab">Pas</span><span>total de la journée</span></div><div class="tg tg2"><label class="pasf"><input id="pasIn" type="number" inputmode="numeric" min="0" max="100000" placeholder="0" aria-label="Nombre de pas"><span>pas</span></label></div></div></div></div>`;upd()}
 const itemName=x=>x.r?(RMAP[x.r]?RMAP[x.r].n:x.n):x.t;
 function upd(){if(!$('#o-biere'))return;const r=days[cur],y=days[add(cur,-1)],t=today();
- $('#dTxt').textContent=fd(cur,{weekday:'long',day:'numeric',month:'long'});$('#dRel').textContent=cur===t?'Aujourd’hui':cur===add(t,-1)?'Hier':fd(cur,{year:'numeric'});
- $('#dPick').value=cur;$('#dPick').max=t;$('#next').disabled=cur>=t;$('#nl').textContent='du '+fdn(add(cur,-1),{weekday:'short',day:'numeric'})+' au '+fdn(cur,{weekday:'short',day:'numeric'});
- for(const k of NUMK)$('#o-'+k).textContent=r?r[k]:0;
- $$('#sform [data-ni]').forEach(b=>{const n=b.dataset.ni;b.setAttribute('aria-pressed',n==='ok'?String(!!(y&&y.ns&&!y.nr&&!y.nd)):String(!!(y&&y.ns&&y[n])))});
- $$('[data-h]').forEach(b=>b.setAttribute('aria-pressed',String(!!(r&&r[b.dataset.h]))));
- for(const m of MEALS)$('#it-'+m.k).innerHTML=(r?r.repas[m.k]:[]).map((x,i)=>`<span class="it">${esc(itemName(x))}${x.r?'<small>recette</small>':''}<button data-rm="${m.k}:${i}" aria-label="Retirer ${esc(itemName(x))}">×</button></span>`).join('');
- const pi=$('#pasIn');if(document.activeElement!==pi)pi.value=r&&r.pas!=null?r.pas:'';const pv=r&&r.pas!=null?r.pas:-1;$$('.tier').forEach(b=>b.setAttribute('aria-pressed',pv>=+b.dataset.tier));
- $$('#stSeg button').forEach(b=>b.setAttribute('aria-pressed',String(!!(r&&r.stress===+b.dataset.st))));
- const rs=r&&!r.x;const ds=$('#dState');ds.className='tag'+(rs?'':' warn');ds.innerHTML=rs?'<i></i>Journée saisie':'<i></i>Journée non saisie';$('#markDay').style.display=rs?'none':'';$('#clearDay').style.display=r?'':'none'}
+ const nightPg=page==='nuit';$('#dTxt').textContent=nightPg?'Nuit du '+fdn(add(cur,-1),{day:'numeric'})+' au '+fdn(cur,{day:'numeric',month:'short'}):fd(cur,{weekday:'long',day:'numeric',month:'long'});
+ $('#dRel').textContent=nightPg?(cur===t?'Nuit dernière':cur===add(t,-1)?'Avant-hier soir':fd(cur,{weekday:'long'})):(cur===t?'Aujourd’hui':cur===add(t,-1)?'Hier':fd(cur,{year:'numeric'}));
+ $('#dPick').value=cur;$('#dPick').max=t;$('#next').disabled=cur>=t;$('#nl').textContent='Du '+fdn(add(cur,-1),{weekday:'long'})+' soir au '+fdn(cur,{weekday:'long'})+' matin';
+ for(const k of NUMK)$('#o-'+k).textContent=r?r[k]:0;$('#stdTxt').textContent=fm(std(r))+' verre'+(std(r)>=2?'s':'')+' standard'+(std(r)>=2?'s':'');
+ $$('#entry [data-ni]').forEach(b=>{const n=b.dataset.ni;b.setAttribute('aria-pressed',n==='ok'?String(!!(y&&y.ns&&!y.nr&&!y.nd)):String(!!(y&&y.ns&&y[n])))});
+ $$('[data-h]').forEach(b=>b.setAttribute('aria-pressed',String(!!(r&&r.h&&r[b.dataset.h]))));
+ for(const m of MEALS)$('#it-'+m.k).innerHTML=(r?r.repas[m.k]:[]).map((x,i)=>`<span class="it">${esc(itemName(x))}${x.r?'<small>recette</small>':''}<button data-rm="${m.k}:${i}" aria-label="Retirer ${esc(itemName(x))}">${PH.x}</button></span>`).join('');
+ const pi=$('#pasIn');if(document.activeElement!==pi)pi.value=r&&r.pas!=null?r.pas:'';
+ $$('#entry [data-st]').forEach(b=>{const on=!!(r&&r.stress===+b.dataset.st);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-checked',String(on))});
+ $('#clrTxt').textContent=r?`${fd(cur,{weekday:'long',day:'numeric',month:'long'})} : repas, boissons, journée et la nuit qui suit.`:`Rien d’enregistré le ${fd(cur,{weekday:'long',day:'numeric',month:'long'})}. Choisis la date dans une page de saisie.`;$('#clearDay').disabled=!r}
 const touch=k=>days[k]||(days[k]=clean({}));
 function knownFoods(){const s=new Map();for(const k in days)for(const m of MEALS)for(const x of days[k].repas[m.k])if(x.t){const l=low(x.t);s.set(l,x.t)}return[...s.values()]}
 function suggest(m){const inp=$(`input[data-m="${m}"]`),q=low(inp.value),box=$('#ac-'+m);if(!q){box.innerHTML='';return}
@@ -451,27 +536,25 @@ function suggest(m){const inp=$(`input[data-m="${m}"]`),q=low(inp.value),box=$('
  const man=knownFoods().filter(t=>low(t).includes(q)&&low(t)!==q).slice(0,4).map(t=>`<button class="chip" data-pick="${m}" data-t="${esc(t)}">${esc(t)}<small>déjà noté</small></button>`);
  box.innerHTML=rec.concat(man).join('')+`<button class="chip" data-pick="${m}" data-t="${esc(inp.value.trim())}">Ajouter « ${esc(inp.value.trim())} »</button>`}
 function addTo(m,item){const it=cleanItem(item);if(!it)return;const r=touch(cur);r.x=0;r.h=1;r.repas[m].push(it);const inp=$(`input[data-m="${m}"]`);if(inp){inp.value='';$('#ac-'+m).innerHTML=''}sched(cur);upd();refresh()}
-$('#sform').addEventListener('input',e=>{if(e.target.dataset.m){suggest(e.target.dataset.m);return}if(e.target.id!=='pasIn')return;const r=touch(cur),v=e.target.value;r.x=0;r.h=1;r.pas=v===''?null:Math.round(num(v,0,100000));sched(cur);upd();refresh()});
-$('#sform').addEventListener('keydown',e=>{const m=e.target.dataset&&e.target.dataset.m;if(m&&e.key==='Enter'){e.preventDefault();const f=$('#ac-'+m+' [data-pick]');if(f)f.click();}});
-$('#sform').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=()=>{const x=touch(cur);x.x=0;x.h=1;return x};
+$('#entry').addEventListener('input',e=>{if(e.target.dataset.m){suggest(e.target.dataset.m);return}if(e.target.id!=='pasIn')return;const r=touch(cur),v=e.target.value;r.x=0;r.h=1;r.pas=v===''?null:Math.round(num(v,0,100000));sched(cur);upd();refresh()});
+$('#entry').addEventListener('keydown',e=>{const m=e.target.dataset&&e.target.dataset.m;if(m&&e.key==='Enter'){e.preventDefault();const f=$('#ac-'+m+' [data-pick]');if(f)f.click();}});
+$('#entry').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=()=>{const x=touch(cur);x.x=0;x.h=1;return x};
  if(b.dataset.k){const x=r();x[b.dataset.k]=Math.max(0,Math.min(99,x[b.dataset.k]+ +b.dataset.d))}
  else if(b.dataset.ni){const yk=add(cur,-1);if(!days[yk])days[yk]=clean({x:1,h:0});const y=days[yk],n=b.dataset.ni;if(n==='ok'){const on=y.ns&&!y.nr&&!y.nd;y.ns=on?0:1;y.nr=0;y.nd=0}else{y[n]=y[n]?0:1;y.ns=1}sched(add(cur,-1))}
  else if(b.dataset.h){const x=r();x[b.dataset.h]=x[b.dataset.h]?0:1}
- else if(b.dataset.tier){const x=r(),t=+b.dataset.tier;x.pas=(x.pas!=null&&x.pas>=t)?(TIERS[TIERS.indexOf(t)-1]||null):t}
  else if(b.dataset.st){const x=r(),v=+b.dataset.st;x.stress=x.stress===v?null:v}
  else if(b.dataset.rm){const[m,i]=b.dataset.rm.split(':');const x=r();x.repas[m].splice(+i,1)}
  else if(b.dataset.addm){const m=b.dataset.addm,v=$(`input[data-m="${m}"]`).value.trim();if(!v)return;const ex=REC.find(rr=>low(rr.n)===low(v));addTo(m,ex?{r:ex.id,n:ex.n}:{t:v});return}
  else if(b.dataset.pick){const m=b.dataset.pick;if(b.dataset.r){const rr=RMAP[b.dataset.r];addTo(m,{r:rr.id,n:rr.n})}else if(b.dataset.t)addTo(m,{t:b.dataset.t});return}
  else return;sched(cur);upd();refresh()});
-$('#prev').onclick=()=>{cur=add(cur,-1);clrReset();buildForm()};$('#next').onclick=()=>{if(cur<today()){cur=add(cur,1);clrReset();buildForm()}};
-$('#dPick').onchange=e=>{if(isK(e.target.value)&&e.target.value<=today()){cur=e.target.value;buildForm()}};
-$('#markDay').onclick=()=>{const x=touch(cur);x.x=0;x.h=1;sched(cur);upd();refresh()};
-let clr=0,clrT;function clrReset(){clr=0;clearTimeout(clrT);$('#clearDay').textContent='Effacer la journée'}
+$('#prev').onclick=()=>{cur=add(cur,-1);clrReset();upd()};$('#next').onclick=()=>{if(cur<today()){cur=add(cur,1);clrReset();upd()}};
+$('#dPick').onchange=e=>{if(isK(e.target.value)&&e.target.value<=today()){cur=e.target.value;upd()}};
+let clr=0,clrT;function clrReset(){clr=0;clearTimeout(clrT);$('#clearDay').textContent='Effacer cette journée'}
 $('#clearDay').onclick=()=>{if(!clr){clr=1;$('#clearDay').textContent='Toucher encore pour effacer';clrT=setTimeout(clrReset,4000);return}clrReset();delete days[cur];sched(cur);upd();refresh()};
 
 /* ---------- réglages ---------- */
 const fld=(id,l,sm,v,st)=>`<div class="fld"><label for="${id}">${l}<small>${sm}</small></label><input id="${id}" type="number" inputmode="decimal" min="0" step="${st||1}" value="${v==null?'':v}"></div>`;
-function fillCfg(){const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.closest('#reg'))return;
+function fillCfg(){const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.closest('#reg'))return;if(!$('#fCaps'))return;
  $('#fCaps').innerHTML=fld('cap-alcool','Alcool','au plus, unités par jour · vide = aucun',cfg.cap.alcool)+fld('cap-salee','Collations salées','au plus, par jour',cfg.cap.salee)+fld('cap-sucree','Collations sucrées','au plus, par jour',cfg.cap.sucree);
  $('#fStd').innerHTML=ALC.map(a=>fld('std-'+a.k,a.n,'verres standards par unité',cfg.std[a.k],.5)).join('');
  $('#recTxt').textContent=recLabel();try{$('#pat').value=localStorage.getItem('js-pat')||''}catch(e){}}
@@ -505,14 +588,20 @@ $('#file').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)re
  $('#pv').hidden=false;ioMsg('')};
 function apply(rep){if(!incoming)return;if(rep)days={};Object.assign(days,incoming.days);if(incoming.cfg)cfg=incoming.cfg;const n=Object.keys(incoming.days).length;incoming=null;$('#pv').hidden=true;local();fillCfg();refresh();ioMsg(`${n} journée${n>1?'s':''} chargée${n>1?'s':''}${rep?' (données remplacées)':''}.`)}
 $('#merge').onclick=()=>apply(false);$('#repl').onclick=()=>apply(true);$('#cancel').onclick=()=>{incoming=null;$('#pv').hidden=true;ioMsg('Chargement annulé.')};
-$('#sync').onclick=()=>{const r=$('#reg');r.open=true;r.scrollIntoView({behavior:'smooth',block:'start'})};
 
+
+/* ---------- apparence ---------- */
+const thMQ=matchMedia('(prefers-color-scheme: dark)');
+function thPref(){try{return localStorage.getItem('js-theme')||'auto'}catch(e){return 'auto'}}
+function applyTheme(){const t=thPref();document.documentElement.dataset.theme=t==='auto'?(thMQ.matches?'dark':'light'):t;$$('#thSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t));if(page==='analyses')drawAll()}
+$('#thSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('js-theme',b.dataset.th)}catch(err){}applyTheme()});
+thMQ.addEventListener('change',()=>{if(thPref()==='auto')applyTheme()});
 /* ---------- démarrage ---------- */
 $('#pSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pp=+b.dataset.p;ppUser=1;hi=-1;refresh()}});
 function refresh(){if(!ppUser)pp=defPp();$$('#pSeg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===pp));legends();drawAll();summary();analysis();explorer();setSync();upd()}
 const ro=new ResizeObserver(()=>drawAll());ro.observe($('#cFig'));
 addEventListener('resize',()=>{if(!ppUser&&pp!==defPp())refresh()});
-loadRec();loadLocal();fillCfg();refresh();
+loadRec();loadLocal();buildForm();fillCfg();refresh();route();applyTheme();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 addEventListener('pagehide',()=>{for(const k in tm)if(pend[k]){clearTimeout(tm[k]);save(k)}});
 }
